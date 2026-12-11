@@ -1,0 +1,66 @@
+[
+  {
+    "id": "poi-a",
+    "name": "Titik A (Demo)",
+    "category": "destination",
+    "lat": -7.953531,
+    "lng": 112.611762,
+    "nodeId": "n-0-0"
+  },
+  {
+    "id": "poi-b",
+    "name": "Titik B (Demo)",
+    "category": "destination",
+    "lat": -7.954186,
+    "lng": 112.615731,
+    "nodeId": "n-0-5"
+  },
+  {
+    "id": "poi-ramp",
+    "name": "Ramp (simulasi)",
+    "category": "ramp",
+    "lat": -7.952342,
+    "lng": 112.612634,
+    "nodeId": "n-2-1"
+  },
+  {
+    "id": "poi-elevator",
+    "name": "Lift (simulasi)",
+    "category": "elevator",
+    "lat": -7.952024,
+    "lng": 112.615069,
+    "nodeId": "n-3-4"
+  },
+  {
+    "id": "poi-toilet",
+    "name": "Toilet disabilitas (simulasi)",
+    "category": "accessible_toilet",
+    "lat": -7.951171,
+    "lng": 112.61355,
+    "nodeId": "n-4-2"
+  },
+  {
+    "id": "poi-parking",
+    "name": "Parkir aksesibel (simulasi)",
+    "category": "accessible_parking",
+    "lat": -7.952338,
+    "lng": 112.611812,
+    "nodeId": "n-2-0"
+  },
+  {
+    "id": "poi-c",
+    "name": "Destinasi C (simulasi)",
+    "category": "destination",
+    "lat": -7.95147,
+    "lng": 112.616117,
+    "nodeId": "n-4-5"
+  },
+  {
+    "id": "poi-d",
+    "name": "Destinasi D (simulasi)",
+    "category": "destination",
+    "lat": -7.950839,
+    "lng": 112.612184,
+    "nodeId": "n-4-0"
+  }
+]

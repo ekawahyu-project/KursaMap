@@ -1,0 +1,32 @@
+[
+  {
+    "id": "me",
+    "name": "Anda",
+    "reputation": 0
+  },
+  {
+    "id": "u1",
+    "name": "Relawan Sari",
+    "reputation": 12
+  },
+  {
+    "id": "u2",
+    "name": "Pengguna Budi",
+    "reputation": 3
+  },
+  {
+    "id": "u3",
+    "name": "Pengguna Dewi",
+    "reputation": 0
+  },
+  {
+    "id": "u4",
+    "name": "Pendamping Rudi",
+    "reputation": 5
+  },
+  {
+    "id": "u5",
+    "name": "Pengguna Lina",
+    "reputation": 0
+  }
+]

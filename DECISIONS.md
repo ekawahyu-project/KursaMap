@@ -1,0 +1,12 @@
+# DECISIONS.md — Catatan Keputusan Teknis KursaMap
+
+Dokumen ini mencatat setiap keputusan teknis dan desain yang diambil secara konsisten dengan `PRD.md`.
+
+1. **Package manager (`pnpm`):** `pnpm` dipasang secara lokal via npm global (`pnpm.cmd`) karena `corepack enable` terkendala izin folder sistem Windows (`EPERM`). Seluruh skrip tetap menggunakan `pnpm`.
+2. **Koordinat area uji (`src/config/area.ts`):** `AREA.center` diset ke kawasan sekitar Universitas Brawijaya, Malang (`{ lat: -7.9525, lng: 112.6139 }`, `zoom: 16.3`) sesuai konfirmasi pemilik proyek. Semua koordinat segmen di `public/data/` tetap dihitung sebagai offset meter dari `center` dan berstatus data sintetis (`source: "synthetic"`).
+3. **Skenario jaringan seed (`scripts/generate-seed.ts`):** Jaringan 30 node, 50 segmen, 8 POI dengan tata letak organik dan garis melengkung halus agar menyerupai jalur pejalan kaki kampus, tetap mempertahankan seluruh skenario wajib PRD 5.3 (`R1` lewat `seg-demo-1`, `R2` lebih panjang ~30–50%, `seg-stairs-1` terpendek secara geometris namun terlarang, `seg-steep-1` 9%, `seg-narrow-1` 70 cm, `seg-unknown-1`, `seg-temp-1`).
+4. **Ambang tambahan di `src/config/accessibility.ts`:** Batas pita kemiringan datar (`SLOPE_FLAT_MAX_PCT = 3`), konstanta penalti kemiringan/lebar, ambang status sulit (`DIFFICULT_PENALTY_THRESHOLD = 1.0`), dan batas segmen pemblokir (`MAX_BLOCKING_SEGMENTS = 5`) diletakkan di `src/config/accessibility.ts` agar tidak ada *magic numbers* di luar file konfigurasi tersebut.
+5. **Arah visual (Minimalism layanan publik):** Latar putih hangat (`#FAF9F6`), permukaan putih bersih (`#FFFFFF`), teks gelap kontras tinggi (`#18181B`, muted `#52525B`), satu aksen utama deep forest teal (`#0F5C52`), tanpa dekorasi berlebih, tanpa bayangan mengambang massal, dan penanda logo `[LOGO]` sesuai arahan pemilik proyek.
+6. **Validasi seed dengan Zod (`src/lib/seed.ts`):** Semua 5 file JSON di `public/data/` divalidasi dengan skema Zod saat aplikasi dimuat; jika gagal, UI menampilkan state error dengan tombol muat ulang.
+7. **Peta MapLibre GL JS tanpa wrapper:** Menggunakan `maplibre-gl` langsung di dalam komponen `MapView.tsx` dengan sumber raster tile OpenStreetMap + atribusi `© OpenStreetMap contributors`, serta fallback latar polos bila tile gagal dimuat atau WebGL tidak tersedia.
+8. **Skor rute & adaptif:** Perubahan `dataVersion` pada store memicu perhitungan ulang otomatis untuk `activeRoute` aktif dan menampilkan `UpdateBanner` dengan perbandingan jarak dan skor lama vs baru.
