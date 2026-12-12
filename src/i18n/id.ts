@@ -143,7 +143,7 @@ export const t = {
     blockingTitle: 'Ruas yang memutus jalur:',
     tryOtherProfile: 'Coba ganti profil kursi roda atau pilih titik lain.',
     mapLabel: 'Peta interaktif area uji Universitas Brawijaya dengan status kelayakan jalur',
-    searchPlaceholder: 'Cari gedung atau lokasi di UB…',
+    searchPlaceholder: 'Cari lokasi…',
     directions: 'Rute',
     closeDirections: 'Tutup panel rute',
     swapPoints: 'Tukar titik awal dan tujuan',

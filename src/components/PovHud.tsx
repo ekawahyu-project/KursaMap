@@ -44,7 +44,7 @@ export function PovHud({
       role="dialog"
       aria-modal="true"
       aria-label={`Mode POV ${pov.title}`}
-      className="fixed inset-0 z-50 bg-[#18181B]"
+      className="fixed inset-0 z-50"
     >
       {/* Interactive 360 Street View embed */}
       <iframe
@@ -54,13 +54,14 @@ export function PovHud({
         width={1280}
         height={800}
         loading="eager"
+        allow="accelerometer; gyroscope"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
-        className="h-full w-full border-0"
+        className="block h-full w-full border-0 bg-[#18181B]"
       />
 
       {/* Top-left Street View style info card */}
-      <div className="pointer-events-auto absolute left-3 top-3 z-10 w-[calc(100%-132px)] max-w-xs rounded-xl bg-[#18181B]/90 p-3 text-white shadow-xl backdrop-blur-sm">
+      <div className="pointer-events-auto absolute left-3 top-3 z-10 w-[calc(100%-132px)] max-w-xs rounded-xl bg-[#18181B]/95 p-3 text-white shadow-xl">
         <div className="flex items-start gap-2.5">
           <button
             type="button"
