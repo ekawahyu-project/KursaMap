@@ -45,6 +45,12 @@ export interface HeatmapPoint {
   weight: number;
 }
 
+export interface PovCamera {
+  lat: number;
+  lng: number;
+  bearing: number;
+}
+
 type BaseLayerMode = 'standard' | 'satellite';
 
 interface Props {
@@ -61,6 +67,7 @@ interface Props {
   showLayerControl?: boolean;
   drawerOpen?: boolean;
   focusPoint?: LatLng | null;
+  povCamera?: PovCamera | null;
   onSegmentClick?: (segmentId: string) => void;
   onPoiClick?: (poi: Poi) => void;
   onMapClick?: (point: LatLng) => void;
@@ -209,6 +216,7 @@ export function MapView({
   showLayerControl = false,
   drawerOpen = false,
   focusPoint,
+  povCamera = null,
   onSegmentClick,
   onPoiClick,
   onMapClick,
@@ -265,6 +273,7 @@ export function MapView({
               type: 'raster',
               tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
               tileSize: 256,
+              maxzoom: 19,
               attribution: '© OpenStreetMap contributors',
             },
             satellite: {
@@ -542,9 +551,34 @@ export function MapView({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !readyRef.current || !focusPoint) return;
+    if (!map || !readyRef.current || !focusPoint || povCamera) return;
     map.easeTo({ center: [focusPoint.lng, focusPoint.lat], zoom: 17, duration: 400 });
-  }, [focusPoint, mapReady]);
+  }, [focusPoint, povCamera, mapReady]);
+
+  // Smoothly transition into / out of First-Person POV camera mode
+  const wasPovRef = useRef(false);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !readyRef.current) return;
+    if (povCamera) {
+      wasPovRef.current = true;
+      map.easeTo({
+        center: [povCamera.lng, povCamera.lat],
+        zoom: 18.8,
+        pitch: 76,
+        bearing: povCamera.bearing,
+        duration: 450,
+      });
+    } else if (wasPovRef.current) {
+      wasPovRef.current = false;
+      map.easeTo({
+        pitch: 0,
+        bearing: 0,
+        zoom: AREA.zoom,
+        duration: 450,
+      });
+    }
+  }, [povCamera, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -629,7 +663,7 @@ export function MapView({
       )}
 
       {/* Google Maps style bottom-left Lapisan (Layer Switcher) */}
-      {showLayerControl && (
+      {showLayerControl && !povCamera && (
         <div
           className={`absolute bottom-4 left-3 z-20 flex flex-col items-start gap-2 transition-[left] duration-150 sm:flex-row sm:items-end ${
             drawerOpen ? 'md:left-[396px]' : 'md:left-4'
@@ -727,7 +761,7 @@ export function MapView({
       )}
 
       {/* Floating compact legend when toggled */}
-      {showLayerControl && showLegend && (
+      {showLayerControl && !povCamera && showLegend && (
         <div
           aria-label={t.home.legend}
           className={`absolute left-3 z-30 flex max-w-[calc(100vw-24px)] flex-wrap items-center gap-1.5 rounded-xl border border-[#D4D2CC] bg-white/95 p-3 text-xs shadow-md sm:bottom-24 sm:max-w-md ${
@@ -756,7 +790,7 @@ export function MapView({
       )}
 
       {/* Recenter button above MapLibre zoom controls (44x44 touch target) */}
-      {showLayerControl && (
+      {showLayerControl && !povCamera && (
         <button
           type="button"
           onClick={handleRecenter}

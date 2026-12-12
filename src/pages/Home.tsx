@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MapView } from '../components/MapView';
+import { PlaceDetailPanel } from '../components/PlaceDetailPanel';
+import { PovHud, type PovState } from '../components/PovHud';
 import { RouteCard } from '../components/RouteCard';
 import { UpdateBanner, type RouteUpdateNotice } from '../components/UpdateBanner';
 import { useSeed } from '../context/SeedContext';
 import { t } from '../i18n/id';
+import { haversineM, offsetToLatLng } from '../lib/geo';
 import { computeRoutes } from '../lib/routing/route';
 import { useAppStore } from '../store/useAppStore';
 import type {
@@ -64,6 +67,8 @@ export function Home() {
   const [notice, setNotice] = useState<RouteUpdateNotice | null>(null);
 
   const [directionsOpen, setDirectionsOpen] = useState(Boolean(activeRoute));
+  const [selectedPoi, setSelectedPoi] = useState<Poi | null>(null);
+  const [pov, setPov] = useState<PovState | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<'all' | PoiCategory>('all');
@@ -83,13 +88,16 @@ export function Home() {
   }, [activeRoute]);
 
   useEffect(() => {
-    if (!picking) return;
+    if (!picking && !pov) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPicking(null);
+      if (e.key === 'Escape') {
+        if (pov) setPov(null);
+        else setPicking(null);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [picking]);
+  }, [picking, pov]);
 
   const outcome: RoutingOutcome | null = useMemo(() => {
     if (!seed || !activeRoute) return null;
@@ -171,6 +179,22 @@ export function Home() {
     );
   }, [seed, searchQuery]);
 
+  const nearestSegmentToPoint = useMemo(() => {
+    if (!pov || segments.length === 0) return null;
+    let best = segments[0]!;
+    let bestDist = Infinity;
+    for (const seg of segments) {
+      for (const c of seg.coordinates) {
+        const d = haversineM({ lat: pov.lat, lng: pov.lng }, { lat: c[1], lng: c[0] });
+        if (d < bestDist) {
+          bestDist = d;
+          best = seg;
+        }
+      }
+    }
+    return best;
+  }, [pov, segments]);
+
   if (!seed) return null;
 
   const runRoute = (orig: RoutePoint, dest: RoutePoint) => {
@@ -212,23 +236,86 @@ export function Home() {
     else setDestination(pt);
   };
 
-  const handleMapPoiClick = (poi: Poi) => {
-    const pt: RoutePoint = { lat: poi.lat, lng: poi.lng, label: poi.name, poiId: poi.id };
-    setFocusPoint({ lat: poi.lat, lng: poi.lng });
-    setDirectionsOpen(true);
-    if (!origin) {
-      setOrigin(pt);
-    } else if (!destination || destination.poiId !== poi.id) {
-      setDestination(pt);
-      runRoute(origin, pt);
+  const computeBearing = (from: LatLng, to: LatLng): number => {
+    const dLng = ((to.lng - from.lng) * Math.PI) / 180;
+    const lat1 = (from.lat * Math.PI) / 180;
+    const lat2 = (to.lat * Math.PI) / 180;
+    const y = Math.sin(dLng) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+    return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+  };
+
+  const openPovAtPoi = (poi: Poi) => {
+    const conn = segments.find((s) => s.fromNode === poi.nodeId || s.toNode === poi.nodeId);
+    let bearing = 0;
+    if (conn && conn.coordinates.length >= 2) {
+      const start = conn.fromNode === poi.nodeId ? conn.coordinates[0]! : conn.coordinates[conn.coordinates.length - 1]!;
+      const next = conn.fromNode === poi.nodeId ? conn.coordinates[1]! : conn.coordinates[conn.coordinates.length - 2]!;
+      bearing = computeBearing({ lat: start[1], lng: start[0] }, { lat: next[1], lng: next[0] });
     }
+    setSelectedPoi(null);
+    setDirectionsOpen(false);
+    setPov({ lat: poi.lat, lng: poi.lng, bearing, title: poi.name });
+  };
+
+  const openPovOnRoute = () => {
+    if (!selectedRoute || selectedRoute.coordinates.length < 2) return;
+    const c0 = selectedRoute.coordinates[0]!;
+    const c1 = selectedRoute.coordinates[1]!;
+    setSelectedPoi(null);
+    setDirectionsOpen(false);
+    setPov({
+      lat: c0[1],
+      lng: c0[0],
+      bearing: computeBearing({ lat: c0[1], lng: c0[0] }, { lat: c1[1], lng: c1[0] }),
+      title: `${origin?.label ?? 'Asal'} → ${destination?.label ?? 'Tujuan'}`,
+      routeStepIndex: 0,
+    });
+  };
+
+  const handlePovStep = (dir: -1 | 1) => {
+    if (!pov) return;
+    if (
+      pov.routeStepIndex !== undefined &&
+      selectedRoute &&
+      selectedRoute.coordinates.length >= 2
+    ) {
+      const coords = selectedRoute.coordinates;
+      const nextIdx = Math.max(0, Math.min(coords.length - 1, pov.routeStepIndex + dir));
+      const cur = coords[nextIdx]!;
+      const look = coords[Math.min(coords.length - 1, nextIdx + 1)] ?? cur;
+      const prev = coords[Math.max(0, nextIdx - 1)] ?? cur;
+      const bearing =
+        nextIdx < coords.length - 1
+          ? computeBearing({ lat: cur[1], lng: cur[0] }, { lat: look[1], lng: look[0] })
+          : computeBearing({ lat: prev[1], lng: prev[0] }, { lat: cur[1], lng: cur[0] });
+      setPov({ ...pov, lat: cur[1], lng: cur[0], bearing, routeStepIndex: nextIdx });
+      return;
+    }
+    // Free-roam step ~20 m along current bearing
+    const stepM = 20 * dir;
+    const rad = (pov.bearing * Math.PI) / 180;
+    const nextPt = offsetToLatLng({ lat: pov.lat, lng: pov.lng }, Math.sin(rad) * stepM, Math.cos(rad) * stepM);
+    setPov({ ...pov, lat: nextPt.lat, lng: nextPt.lng });
+  };
+
+  const handleMapPoiClick = (poi: Poi) => {
+    setFocusPoint({ lat: poi.lat, lng: poi.lng });
+    setDirectionsOpen(false);
+    setSelectedPoi(poi);
   };
 
   const handleSearchPick = (poi: Poi) => {
     setSearchQuery(poi.name);
     setSearchFocused(false);
     setFocusPoint({ lat: poi.lat, lng: poi.lng });
+    setDirectionsOpen(false);
+    setSelectedPoi(poi);
+  };
+
+  const handleRouteToPoi = (poi: Poi) => {
     const pt: RoutePoint = { lat: poi.lat, lng: poi.lng, label: poi.name, poiId: poi.id };
+    setSelectedPoi(null);
     setDirectionsOpen(true);
     if (!origin) {
       const defaultOrigin = seed.pois.find((p) => p.id === 'poi-a');
@@ -245,9 +332,19 @@ export function Home() {
         return;
       }
       setOrigin(pt);
-    } else {
-      setDestination(pt);
-      runRoute(origin, pt);
+      return;
+    }
+    setDestination(pt);
+    runRoute(origin, pt);
+  };
+
+  const handleSetPoiAsOrigin = (poi: Poi) => {
+    const pt: RoutePoint = { lat: poi.lat, lng: poi.lng, label: poi.name, poiId: poi.id };
+    setSelectedPoi(null);
+    setDirectionsOpen(true);
+    setOrigin(pt);
+    if (destination && destination.poiId !== poi.id) {
+      runRoute(pt, destination);
     }
   };
 
@@ -321,8 +418,9 @@ export function Home() {
         destination={destination}
         pickMode={picking !== null}
         showLayerControl
-        drawerOpen={directionsOpen}
+        drawerOpen={directionsOpen || selectedPoi !== null}
         focusPoint={focusPoint}
+        povCamera={pov ? { lat: pov.lat, lng: pov.lng, bearing: pov.bearing } : null}
         onMapClick={handleMapClick}
         onPoiClick={handleMapPoiClick}
         onSegmentClick={(id) => navigate(`/segmen/${id}`)}
@@ -330,7 +428,8 @@ export function Home() {
         heightClass="h-full w-full"
       />
 
-      {/* Top-Left Google Maps Floating Search Bar + Category Chips */}
+      {/* Top-Left Google Maps Floating Search Bar + Category Chips (hidden in POV mode) */}
+      {!pov && (
       <div className="pointer-events-none absolute left-3 right-3 top-3 z-20 flex flex-col gap-2 md:flex-row md:items-start">
         {/* Search pill */}
         <div className="pointer-events-auto relative w-full max-w-[372px] shrink-0">
@@ -350,7 +449,10 @@ export function Home() {
             />
             <button
               type="button"
-              onClick={() => setDirectionsOpen((o) => !o)}
+              onClick={() => {
+                setSelectedPoi(null);
+                setDirectionsOpen((o) => !o);
+              }}
               aria-expanded={directionsOpen}
               aria-label={directionsOpen ? t.home.closeDirections : t.home.directions}
               title={t.home.directions}
@@ -437,6 +539,7 @@ export function Home() {
           </select>
         </div>
       </div>
+      )}
 
       {/* Adaptive rerouting banner */}
       {notice && (
@@ -445,8 +548,22 @@ export function Home() {
         </div>
       )}
 
+      {/* Place Detail Panel (when clicking a POI or picking from search, without ratings) */}
+      {!pov && selectedPoi && (
+        <PlaceDetailPanel
+          poi={selectedPoi}
+          segments={segments}
+          profile={profile}
+          now={now}
+          onClose={() => setSelectedPoi(null)}
+          onRouteToHere={handleRouteToPoi}
+          onSetAsOrigin={handleSetPoiAsOrigin}
+          onOpenPov={openPovAtPoi}
+        />
+      )}
+
       {/* Floating Left Directions & Route Summary Drawer (Google Maps style) */}
-      {directionsOpen && (
+      {!pov && directionsOpen && (
         <aside
           aria-label={t.home.resultsTitle}
           className="absolute bottom-3 left-3 right-3 top-[116px] z-30 flex flex-col overflow-hidden rounded-xl border border-[#D4D2CC] bg-white shadow-xl md:bottom-5 md:right-auto md:top-[68px] md:w-[372px]"
@@ -642,6 +759,15 @@ export function Home() {
 
               {outcome && outcome.ok && (
                 <div className="space-y-2.5">
+                  {selectedRoute && (
+                    <button
+                      type="button"
+                      onClick={openPovOnRoute}
+                      className="min-h-[44px] w-full rounded-lg border border-[#0F5C52] bg-[#E6F2F0] px-4 text-xs font-semibold text-[#0F5C52] hover:bg-[#D5EBE7]"
+                    >
+                      Telusuri Rute dalam Mode POV
+                    </button>
+                  )}
                   {outcome.routes.map((route) => (
                     <RouteCard
                       key={route.id}
@@ -658,6 +784,25 @@ export function Home() {
             </section>
           </div>
         </aside>
+      )}
+
+      {/* Street-View style 360 POV Overlay */}
+      {pov && (
+        <PovHud
+          pov={pov}
+          nearestSegment={nearestSegmentToPoint}
+          profile={profile}
+          now={now}
+          hasRouteSteps={pov.routeStepIndex !== undefined && Boolean(selectedRoute)}
+          canStepBack={(pov.routeStepIndex ?? 0) > 0}
+          canStepForward={
+            pov.routeStepIndex !== undefined &&
+            Boolean(selectedRoute) &&
+            pov.routeStepIndex < (selectedRoute?.coordinates.length ?? 1) - 1
+          }
+          onStep={handlePovStep}
+          onExit={() => setPov(null)}
+        />
       )}
     </div>
   );
