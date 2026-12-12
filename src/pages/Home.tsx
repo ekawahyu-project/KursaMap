@@ -321,6 +321,7 @@ export function Home() {
         destination={destination}
         pickMode={picking !== null}
         showLayerControl
+        drawerOpen={directionsOpen}
         focusPoint={focusPoint}
         onMapClick={handleMapClick}
         onPoiClick={handleMapPoiClick}
@@ -391,7 +392,7 @@ export function Home() {
         <div
           role="group"
           aria-label="Filter kategori titik"
-          className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto pb-1 md:pt-0.5"
+          className="no-scrollbar pointer-events-auto flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5 md:pt-0.5"
         >
           {CATEGORIES.map((cat) => {
             const active = categoryFilter === cat;
@@ -401,7 +402,7 @@ export function Home() {
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
                 aria-pressed={active}
-                className={`min-h-[38px] shrink-0 rounded-full border px-3.5 text-xs font-semibold shadow-sm transition-colors ${
+                className={`min-h-[40px] shrink-0 rounded-full border px-3.5 text-xs font-semibold shadow-sm transition-colors ${
                   active
                     ? 'border-[#0F5C52] bg-[#0F5C52] text-white'
                     : 'border-[#D4D2CC] bg-white text-[#18181B] hover:bg-[#F2F0EB]'
@@ -414,9 +415,9 @@ export function Home() {
         </div>
 
         {/* Desktop top-right role selector & simulation tag */}
-        <div className="pointer-events-auto ml-auto hidden items-center gap-2 lg:flex">
-          <span className="rounded-full border border-[#D4D2CC] bg-white/95 px-3 py-1.5 text-xs font-medium text-[#18181B] shadow-sm">
-            {t.simulatedData} · {t.home.puprBadge}
+        <div className="pointer-events-auto hidden shrink-0 items-center gap-2 md:flex">
+          <span className="hidden rounded-full border border-[#D4D2CC] bg-white/95 px-3 py-1.5 text-xs font-medium text-[#18181B] shadow-sm xl:inline-block">
+            {t.simulatedData}
           </span>
           <label htmlFor="role-select" className="sr-only">
             {t.nav.role}
@@ -448,15 +449,15 @@ export function Home() {
       {directionsOpen && (
         <aside
           aria-label={t.home.resultsTitle}
-          className="absolute bottom-20 left-3 top-[106px] z-20 flex w-[calc(100%-24px)] max-w-[372px] flex-col overflow-hidden rounded-xl border border-[#D4D2CC] bg-white shadow-xl md:bottom-24 md:top-[68px]"
+          className="absolute bottom-3 left-3 right-3 top-[116px] z-30 flex flex-col overflow-hidden rounded-xl border border-[#D4D2CC] bg-white shadow-xl md:bottom-5 md:right-auto md:top-[68px] md:w-[372px]"
         >
-          <div className="flex items-center justify-between border-b border-[#E5E3DD] px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-[#E5E3DD] px-4 py-2">
             <h2 className="text-sm font-bold text-[#18181B]">{t.home.title}</h2>
             <button
               type="button"
               onClick={() => setDirectionsOpen(false)}
               aria-label={t.home.closeDirections}
-              className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full text-sm font-semibold text-[#52525B] hover:bg-[#F2F0EB]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-sm font-semibold text-[#52525B] hover:bg-[#F2F0EB]"
             >
               ✕
             </button>
@@ -505,7 +506,7 @@ export function Home() {
                     onClick={handleSwap}
                     aria-label={t.home.swapPoints}
                     title={t.home.swapPoints}
-                    className="inline-flex min-h-[32px] items-center gap-1 rounded border border-[#D4D2CC] bg-[#FAF9F6] px-2.5 text-xs font-medium text-[#18181B] hover:bg-[#F2F0EB]"
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#D4D2CC] bg-[#FAF9F6] px-3 text-xs font-medium text-[#18181B] hover:bg-[#F2F0EB]"
                   >
                     <span aria-hidden="true">⇅</span>
                     <span>Tukar</span>

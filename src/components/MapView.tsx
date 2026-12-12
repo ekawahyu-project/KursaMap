@@ -59,6 +59,7 @@ interface Props {
   heatmapPoints?: HeatmapPoint[];
   pickMode?: boolean;
   showLayerControl?: boolean;
+  drawerOpen?: boolean;
   focusPoint?: LatLng | null;
   onSegmentClick?: (segmentId: string) => void;
   onPoiClick?: (poi: Poi) => void;
@@ -206,6 +207,7 @@ export function MapView({
   heatmapPoints,
   pickMode = false,
   showLayerControl = false,
+  drawerOpen = false,
   focusPoint,
   onSegmentClick,
   onPoiClick,
@@ -628,31 +630,18 @@ export function MapView({
 
       {/* Google Maps style bottom-left Lapisan (Layer Switcher) */}
       {showLayerControl && (
-        <div className="absolute bottom-4 left-4 z-20 flex items-end gap-2">
-          <button
-            type="button"
-            onClick={() => setLayersOpen((o) => !o)}
-            aria-expanded={layersOpen}
-            className="flex h-[68px] w-[68px] flex-col items-center justify-end overflow-hidden rounded-xl border-2 border-white bg-[#18181B] p-1.5 text-white shadow-md transition-transform hover:scale-[1.02]"
-            style={{
-              backgroundImage:
-                baseLayer === 'standard'
-                  ? 'linear-gradient(135deg, #2C4A3E 0%, #1F332B 55%, #0F5C52 100%)'
-                  : 'linear-gradient(135deg, #E6F2F0 0%, #D4E4DC 55%, #B8D2C6 100%)',
-            }}
-          >
-            <span className="rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-white">
-              {t.home.layers}
-            </span>
-          </button>
-
+        <div
+          className={`absolute bottom-4 left-3 z-20 flex flex-col items-start gap-2 transition-[left] duration-150 sm:flex-row sm:items-end ${
+            drawerOpen ? 'md:left-[396px]' : 'md:left-4'
+          }`}
+        >
           {layersOpen && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#D4D2CC] bg-white p-2.5 shadow-lg">
+            <div className="grid max-w-[calc(100vw-24px)] grid-cols-2 gap-1.5 rounded-xl border border-[#D4D2CC] bg-white p-2 shadow-lg sm:order-2 sm:flex sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={() => setBaseLayer('standard')}
                 aria-pressed={baseLayer === 'standard'}
-                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                className={`flex min-h-[52px] min-w-[80px] flex-col items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
                   baseLayer === 'standard'
                     ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
                     : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
@@ -669,7 +658,7 @@ export function MapView({
                 type="button"
                 onClick={() => setBaseLayer('satellite')}
                 aria-pressed={baseLayer === 'satellite'}
-                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                className={`flex min-h-[52px] min-w-[80px] flex-col items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
                   baseLayer === 'satellite'
                     ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
                     : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
@@ -686,7 +675,7 @@ export function MapView({
                 type="button"
                 onClick={() => setShowAccessOverlay((v) => !v)}
                 aria-pressed={showAccessOverlay}
-                className={`flex min-h-[56px] w-[78px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                className={`flex min-h-[52px] min-w-[84px] flex-col items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
                   showAccessOverlay
                     ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
                     : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
@@ -704,7 +693,7 @@ export function MapView({
                 type="button"
                 onClick={() => setShowLegend((v) => !v)}
                 aria-pressed={showLegend}
-                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                className={`flex min-h-[52px] min-w-[80px] flex-col items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-medium ${
                   showLegend
                     ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
                     : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
@@ -717,16 +706,45 @@ export function MapView({
               </button>
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => setLayersOpen((o) => !o)}
+            aria-expanded={layersOpen}
+            className="flex h-[60px] w-[60px] shrink-0 flex-col items-center justify-end overflow-hidden rounded-xl border-2 border-white bg-[#18181B] p-1 text-white shadow-md transition-transform hover:scale-[1.02] sm:order-1 sm:h-[68px] sm:w-[68px] sm:p-1.5"
+            style={{
+              backgroundImage:
+                baseLayer === 'standard'
+                  ? 'linear-gradient(135deg, #2C4A3E 0%, #1F332B 55%, #0F5C52 100%)'
+                  : 'linear-gradient(135deg, #E6F2F0 0%, #D4E4DC 55%, #B8D2C6 100%)',
+            }}
+          >
+            <span className="rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-white">
+              {t.home.layers}
+            </span>
+          </button>
         </div>
       )}
 
-      {/* Floating compact legend when toggled or on non-layerControl maps */}
+      {/* Floating compact legend when toggled */}
       {showLayerControl && showLegend && (
         <div
           aria-label={t.home.legend}
-          className="absolute bottom-24 left-4 z-20 flex max-w-md flex-wrap items-center gap-1.5 rounded-xl border border-[#D4D2CC] bg-white/95 p-3 text-xs shadow-md"
+          className={`absolute left-3 z-30 flex max-w-[calc(100vw-24px)] flex-wrap items-center gap-1.5 rounded-xl border border-[#D4D2CC] bg-white/95 p-3 text-xs shadow-md sm:bottom-24 sm:max-w-md ${
+            layersOpen ? 'bottom-[196px]' : 'bottom-24'
+          } ${drawerOpen ? 'md:left-[396px]' : 'md:left-4'}`}
         >
-          <span className="w-full font-semibold text-[#18181B]">{t.home.legend}</span>
+          <div className="flex w-full items-center justify-between gap-2">
+            <span className="font-semibold text-[#18181B]">{t.home.legend}</span>
+            <button
+              type="button"
+              onClick={() => setShowLegend(false)}
+              aria-label={t.common.close}
+              className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-[#52525B] hover:bg-[#F2F0EB]"
+            >
+              ✕
+            </button>
+          </div>
           {LEGEND_STATUSES.map((st) => (
             <FeasibilityBadge key={st} status={st} compact />
           ))}
@@ -737,14 +755,14 @@ export function MapView({
         </div>
       )}
 
-      {/* Recenter button above MapLibre zoom controls */}
+      {/* Recenter button above MapLibre zoom controls (44x44 touch target) */}
       {showLayerControl && (
         <button
           type="button"
           onClick={handleRecenter}
           aria-label={t.home.recenter}
           title={t.home.recenter}
-          className="absolute bottom-[106px] right-[10px] z-20 flex h-[30px] w-[30px] items-center justify-center rounded bg-white text-sm font-bold text-[#18181B] shadow ring-1 ring-black/15 hover:bg-[#F2F0EB]"
+          className="absolute bottom-[112px] right-[10px] z-20 flex h-11 w-11 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#18181B] shadow ring-1 ring-black/15 hover:bg-[#F2F0EB]"
         >
           ⌖
         </button>

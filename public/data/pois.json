@@ -3,33 +3,33 @@
     "id": "poi-a",
     "name": "Gerbang Veteran (Titik A)",
     "category": "destination",
-    "lat": -7.955986,
-    "lng": 112.613292,
-    "nodeId": "ub-59"
+    "lat": -7.955785,
+    "lng": 112.613422,
+    "nodeId": "ub-179"
   },
   {
     "id": "poi-b",
     "name": "FILKOM UB (Titik B)",
     "category": "destination",
     "lat": -7.954278,
-    "lng": 112.615497,
-    "nodeId": "ub-34"
+    "lng": 112.615496,
+    "nodeId": "ub-180"
   },
   {
     "id": "poi-perpus",
-    "name": "Perpus UB",
+    "name": "Perpustakaan UB",
     "category": "destination",
-    "lat": -7.953231,
+    "lat": -7.953232,
     "lng": 112.612946,
-    "nodeId": "ub-49"
+    "nodeId": "ub-165"
   },
   {
     "id": "poi-rektorat",
     "name": "Rektorat UB",
     "category": "destination",
-    "lat": -7.952667,
+    "lat": -7.952666,
     "lng": 112.613049,
-    "nodeId": "ub-47"
+    "nodeId": "ub-38"
   },
   {
     "id": "poi-feb",
@@ -37,39 +37,79 @@
     "category": "destination",
     "lat": -7.950762,
     "lng": 112.61485,
-    "nodeId": "ub-21"
+    "nodeId": "ub-120"
   },
   {
     "id": "poi-sakri",
     "name": "Samantha Krida (Sakri)",
     "category": "destination",
-    "lat": -7.953062,
-    "lng": 112.615553,
-    "nodeId": "ub-36"
+    "lat": -7.953063,
+    "lng": 112.615554,
+    "nodeId": "ub-185"
+  },
+  {
+    "id": "poi-fia",
+    "name": "FIA UB",
+    "category": "destination",
+    "lat": -7.950011,
+    "lng": 112.613816,
+    "nodeId": "ub-98"
+  },
+  {
+    "id": "poi-teknik",
+    "name": "Fakultas Teknik UB",
+    "category": "destination",
+    "lat": -7.949549,
+    "lng": 112.614269,
+    "nodeId": "ub-99"
+  },
+  {
+    "id": "poi-fmipa",
+    "name": "FMIPA UB",
+    "category": "destination",
+    "lat": -7.952697,
+    "lng": 112.611848,
+    "nodeId": "ub-143"
+  },
+  {
+    "id": "poi-fpik",
+    "name": "FPIK UB",
+    "category": "destination",
+    "lat": -7.953802,
+    "lng": 112.611312,
+    "nodeId": "ub-62"
+  },
+  {
+    "id": "poi-poliklinik",
+    "name": "Poliklinik UB",
+    "category": "destination",
+    "lat": -7.949506,
+    "lng": 112.614982,
+    "nodeId": "ub-126"
   },
   {
     "id": "poi-ramp",
     "name": "Ramp Bundaran UB (simulasi)",
     "category": "ramp",
-    "lat": -7.95276,
+    "lat": -7.952761,
     "lng": 112.614321,
-    "nodeId": "ub-5"
+    "nodeId": "ub-30"
   },
   {
     "id": "poi-elevator",
     "name": "Lift Rektorat (simulasi)",
     "category": "elevator",
-    "lat": -7.952667,
+    "lat": -7.952666,
     "lng": 112.613049,
-    "nodeId": "ub-47"
+    "nodeId": "ub-38"
   },
   {
     "id": "poi-toilet",
     "name": "Toilet Disabilitas Perpus (simulasi)",
     "category": "accessible_toilet",
-    "lat": -7.953231,
+    "lat": -7.953232,
     "lng": 112.612946,
-    "nodeId": "ub-49"
+    "nodeId": "ub-165"
   },
   {
     "id": "poi-parking",
@@ -77,6 +117,6 @@
     "category": "accessible_parking",
     "lat": -7.950762,
     "lng": 112.61485,
-    "nodeId": "ub-21"
+    "nodeId": "ub-120"
   }
 ]

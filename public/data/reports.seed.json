@@ -1,7 +1,7 @@
 [
   {
     "id": "rep-seed-1",
-    "segmentId": "seg-ub-6",
+    "segmentId": "seg-ub-3",
     "authorId": "u2",
     "surface": "cracked",
     "note": "Permukaan trotoar retak di dekat persimpangan (contoh data simulasi).",
@@ -13,7 +13,7 @@
   },
   {
     "id": "rep-seed-2",
-    "segmentId": "seg-ub-7",
+    "segmentId": "seg-ub-4",
     "authorId": "u3",
     "obstacle": "partial_temporary",
     "note": "Ada perbaikan saluran air menutup separuh jalur (contoh data simulasi).",
@@ -25,7 +25,7 @@
   },
   {
     "id": "rep-seed-3",
-    "segmentId": "seg-ub-8",
+    "segmentId": "seg-ub-5",
     "authorId": "u5",
     "widthCm": 85,
     "photoCount": 0,

@@ -47,6 +47,11 @@ interface RawRoadData {
     feb: string;
     sakri: string;
     filkom: string;
+    fia: string;
+    teknik: string;
+    fmipa: string;
+    fpik: string;
+    poliklinik: string;
   };
 }
 
@@ -277,10 +282,15 @@ function poi(id: string, name: string, category: Poi['category'], node: string):
 const pois: Poi[] = [
   poi('poi-a', 'Gerbang Veteran (Titik A)', 'destination', lm.gerbangVeteran),
   poi('poi-b', 'FILKOM UB (Titik B)', 'destination', lm.filkom),
-  poi('poi-perpus', 'Perpus UB', 'destination', lm.perpus),
+  poi('poi-perpus', 'Perpustakaan UB', 'destination', lm.perpus),
   poi('poi-rektorat', 'Rektorat UB', 'destination', lm.rektorat),
   poi('poi-feb', 'FEB UB', 'destination', lm.feb),
   poi('poi-sakri', 'Samantha Krida (Sakri)', 'destination', lm.sakri),
+  poi('poi-fia', 'FIA UB', 'destination', lm.fia),
+  poi('poi-teknik', 'Fakultas Teknik UB', 'destination', lm.teknik),
+  poi('poi-fmipa', 'FMIPA UB', 'destination', lm.fmipa),
+  poi('poi-fpik', 'FPIK UB', 'destination', lm.fpik),
+  poi('poi-poliklinik', 'Poliklinik UB', 'destination', lm.poliklinik),
   poi('poi-ramp', 'Ramp Bundaran UB (simulasi)', 'ramp', lm.bundaran),
   poi('poi-elevator', 'Lift Rektorat (simulasi)', 'elevator', lm.rektorat),
   poi('poi-toilet', 'Toilet Disabilitas Perpus (simulasi)', 'accessible_toilet', lm.perpus),

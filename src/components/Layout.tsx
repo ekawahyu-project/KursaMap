@@ -80,7 +80,7 @@ export function Layout({ onOpenDemo, children }: Props) {
   ];
 
   return (
-    <div className={`flex bg-[#FAF9F6] text-[#18181B] ${isMapHome ? 'h-screen flex-col overflow-hidden md:flex-row' : 'min-h-screen flex-col md:flex-row'}`}>
+    <div className={`flex bg-[#FAF9F6] text-[#18181B] ${isMapHome ? 'h-dvh flex-col overflow-hidden md:flex-row' : 'min-h-dvh flex-col md:flex-row'}`}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-[#0F5C52] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
