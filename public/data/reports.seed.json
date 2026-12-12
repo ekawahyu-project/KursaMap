@@ -1,10 +1,10 @@
 [
   {
     "id": "rep-seed-1",
-    "segmentId": "seg-h-3-3",
+    "segmentId": "seg-ub-6",
     "authorId": "u2",
     "surface": "cracked",
-    "note": "Permukaan retak di bagian tengah (contoh data simulasi).",
+    "note": "Permukaan trotoar retak di dekat persimpangan (contoh data simulasi).",
     "photoCount": 0,
     "photoNames": [],
     "isTemporary": false,
@@ -13,10 +13,10 @@
   },
   {
     "id": "rep-seed-2",
-    "segmentId": "seg-v-2-4",
+    "segmentId": "seg-ub-7",
     "authorId": "u3",
     "obstacle": "partial_temporary",
-    "note": "Ada material bangunan menutup separuh jalur (contoh data simulasi).",
+    "note": "Ada perbaikan saluran air menutup separuh jalur (contoh data simulasi).",
     "photoCount": 0,
     "photoNames": [],
     "isTemporary": true,
@@ -25,7 +25,7 @@
   },
   {
     "id": "rep-seed-3",
-    "segmentId": "seg-h-4-1",
+    "segmentId": "seg-ub-8",
     "authorId": "u5",
     "widthCm": 85,
     "photoCount": 0,

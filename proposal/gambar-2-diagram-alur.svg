@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: 700 20px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #18181B; }
+      .subtitle { font: 400 13px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #52525B; }
+      .lane-label { font: 700 13px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #0F5C52; letter-spacing: 0.4px; }
+      .lane-label-b { font: 700 13px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #9A3412; letter-spacing: 0.4px; }
+      .box-title { font: 700 13.5px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #18181B; }
+      .box-title-white { font: 700 14px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+      .box-text { font: 400 12px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #3F3F46; }
+      .box-text-white { font: 400 12px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #E6F2F0; }
+      .edge-label { font: 600 11.5px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #3F3F46; }
+      .edge-label-red { font: 600 11.5px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #991B1B; }
+      .edge-label-green { font: 600 11.5px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #166534; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525B"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F5C52"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">Gambar 2. Diagram Alur Penilaian Jalur, Verifikasi Laporan, dan Pemilihan Rute KursaMap</text>
+  <text x="36" y="64" class="subtitle">Dua alur utama (pemodelan ruas dan verifikasi laporan lapangan) bertemu pada perhitungan rute algoritma Dijkstra.</text>
+  <line x1="36" y1="80" x2="1164" y2="80" stroke="#D4D2CC" stroke-width="1"/>
+
+  <!-- Lane A background -->
+  <rect x="36" y="98" width="1128" height="252" rx="8" fill="#FAF9F6" stroke="#D4D2CC" stroke-width="1.2"/>
+  <text x="54" y="122" class="lane-label">ALUR A: PENILAIAN RUAS JALUR &amp; PENYARINGAN KELAYAKAN</text>
+
+  <!-- A1: Input Data Ruas -->
+  <rect x="54" y="140" width="215" height="118" rx="6" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5"/>
+  <text x="68" y="164" class="box-title">1. Input Data Ruas</text>
+  <text x="68" y="184" class="box-text">• Titik batas &amp; ruas 2 arah</text>
+  <text x="68" y="201" class="box-text">• 5 jenis jalur (trotoar, ramp, dll.)</text>
+  <text x="68" y="218" class="box-text">• Atribut fisik &amp; profil kursi roda</text>
+  <text x="68" y="235" class="box-text">• Cek sambungan antarsegmen</text>
+
+  <!-- Arrow A1 -> A2 -->
+  <line x1="269" y1="199" x2="313" y2="199" stroke="#52525B" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- A2: Saring Syarat Wajib -->
+  <rect x="317" y="140" width="225" height="118" rx="6" fill="#FFFFFF" stroke="#0F5C52" stroke-width="1.8"/>
+  <text x="331" y="164" class="box-title">2. Saring Syarat Wajib</text>
+  <text x="331" y="184" class="box-text">• Tangga atau hambatan total?</text>
+  <text x="331" y="201" class="box-text">• Lebar di bawah batas aman?</text>
+  <text x="331" y="218" class="box-text">• Kemiringan/gundukan berlebih?</text>
+  <text x="331" y="235" class="box-text">• Blokir laporan terverifikasi?</text>
+
+  <!-- Branch A2 -> Rejected -->
+  <line x1="429" y1="258" x2="429" y2="286" stroke="#991B1B" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="438" y="276" class="edge-label-red">Melanggar</text>
+  <rect x="332" y="290" width="195" height="44" rx="5" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.4"/>
+  <text x="429" y="310" text-anchor="middle" class="box-title" style="fill:#991B1B;font-size:12.5px">Ruas Ditolak (Biaya = ∞)</text>
+  <text x="429" y="325" text-anchor="middle" class="box-text" style="fill:#991B1B;font-size:11px">Dicatat sebagai daftar penghalang</text>
+
+  <!-- Arrow A2 -> A3 -->
+  <line x1="542" y1="199" x2="594" y2="199" stroke="#0F5C52" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text x="568" y="191" text-anchor="middle" class="edge-label-green">Lolos</text>
+
+  <!-- A3: Hitung Skor Tempuh -->
+  <rect x="598" y="140" width="245" height="118" rx="6" fill="#FFFFFF" stroke="#0F5C52" stroke-width="1.8"/>
+  <text x="612" y="164" class="box-title">3. Hitung Skor Tempuh Ruas</text>
+  <text x="612" y="185" class="box-text">Skor = panjang ruas ×</text>
+  <text x="612" y="202" class="box-text" style="font-weight:600;fill:#0F5C52">(1 + total bobot tambahan)</text>
+  <text x="612" y="222" class="box-text">• Beban kemiringan, lebar, permukaan</text>
+  <text x="612" y="239" class="box-text">• Faktor umur data (&gt; 180 hari)</text>
+
+  <!-- Arrow A3 -> Dijkstra -->
+  <line x1="843" y1="199" x2="885" y2="199" stroke="#0F5C52" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Meeting Point: Dijkstra Engine (spans vertically to connect Lane A and Lane B) -->
+  <rect x="889" y="140" width="256" height="162" rx="8" fill="#0F5C52" stroke="#0B473F" stroke-width="2"/>
+  <text x="1017" y="168" text-anchor="middle" class="box-title-white">4. Algoritma Dijkstra</text>
+  <text x="1017" y="186" text-anchor="middle" class="box-text-white">(Pemilihan Rute Adaptif)</text>
+  <line x1="908" y1="198" x2="1126" y2="198" stroke="#E6F2F0" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="908" y="218" class="box-text-white">• Menghitung rute skor terendah</text>
+  <text x="908" y="236" class="box-text-white">• Menghormati batas aman profil</text>
+  <text x="908" y="254" class="box-text-white">• Menerima pembaruan status ruas</text>
+  <text x="908" y="272" class="box-text-white">• Menyertakan peringatan laporan baru</text>
+  <text x="908" y="290" class="box-text-white">• Menghitung ulang saat status berubah</text>
+
+  <!-- Lane B background -->
+  <rect x="36" y="368" width="826" height="276" rx="8" fill="#FAF9F6" stroke="#D4D2CC" stroke-width="1.2"/>
+  <text x="54" y="392" class="lane-label-b">ALUR B: LAPORAN WARGA &amp; VERIFIKASI PENGELOLA</text>
+
+  <!-- B1: Laporan Warga -->
+  <rect x="54" y="414" width="215" height="106" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.6"/>
+  <text x="68" y="438" class="box-title">1. Laporan Warga</text>
+  <text x="68" y="458" class="box-text">• Pilih ruas bermasalah di peta</text>
+  <text x="68" y="475" class="box-text">• Catat hambatan/kondisi fisik</text>
+  <text x="68" y="492" class="box-text">• Status awal: BARU (menunggu)</text>
+  <text x="68" y="509" class="box-text">• Opsional: masa berlaku sementara</text>
+
+  <!-- Arrow B1 -> B2 (Status Baru = Peringatan) -->
+  <path d="M 269 445 L 330 445" stroke="#9A3412" stroke-width="1.8" fill="none" marker-end="url(#arrow-orange)"/>
+  <rect x="334" y="410" width="230" height="72" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="348" y="432" class="box-title" style="fill:#9A3412;font-size:13px">Status Baru = Peringatan Saja</text>
+  <text x="348" y="451" class="box-text" style="fill:#7C2D12">Rute tidak langsung diubah; pengguna</text>
+  <text x="348" y="467" class="box-text" style="fill:#7C2D12">menerima tanda peringatan di jalur.</text>
+
+  <!-- Arrow B2 -> Dijkstra (warning note) -->
+  <path d="M 564 446 L 826 446 L 826 266 L 885 266" stroke="#9A3412" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-orange)"/>
+  <text x="695" y="438" text-anchor="middle" class="edge-label" style="fill:#9A3412">Kirim peringatan ke rute</text>
+
+  <!-- Arrow B1 -> B3 (Verifikasi Pengelola) -->
+  <path d="M 161 520 L 161 564 L 330 564" stroke="#52525B" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="170" y="556" class="edge-label">Antrean moderasi</text>
+
+  <!-- B3: Verifikasi Pengelola -->
+  <rect x="334" y="514" width="230" height="106" rx="6" fill="#FFFFFF" stroke="#0F5C52" stroke-width="1.8"/>
+  <text x="348" y="538" class="box-title">2. Verifikasi Pengelola</text>
+  <text x="348" y="558" class="box-text">• Tinjau bukti &amp; konfirmasi warga</text>
+  <text x="348" y="575" class="box-text">• Setujui → status TERVERIFIKASI</text>
+  <text x="348" y="592" class="box-text">• Tolak → tidak mengubah peta</text>
+  <text x="348" y="609" class="box-text">• Tercatat di riwayat audit</text>
+
+  <!-- Arrow B3 -> B4 (Blokir Ruas) -->
+  <line x1="564" y1="567" x2="612" y2="567" stroke="#0F5C52" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- B4: Blokir Ruas hingga kedaluwarsa/selesai -->
+  <rect x="616" y="514" width="228" height="106" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="630" y="538" class="box-title" style="fill:#991B1B">3. Blokir / Perbarui Ruas</text>
+  <text x="630" y="558" class="box-text" style="fill:#7F1D1D">• Ruas ditandai tidak layak / diubah</text>
+  <text x="630" y="575" class="box-text" style="fill:#7F1D1D">• Berlaku hingga kedaluwarsa</text>
+  <text x="630" y="592" class="box-text" style="fill:#7F1D1D">  atau perbaikan dinyatakan selesai</text>
+  <text x="630" y="609" class="box-text" style="fill:#7F1D1D">• Memicu hitung ulang rute</text>
+
+  <!-- Arrow B4 -> Dijkstra -->
+  <path d="M 844 567 L 866 567 L 866 286 L 885 286" stroke="#991B1B" stroke-width="2" fill="none" marker-end="url(#arrow-red)"/>
+
+  <!-- Output Panel (Right bottom, below Dijkstra) -->
+  <rect x="880" y="368" width="284" height="276" rx="8" fill="#FAF9F6" stroke="#D4D2CC" stroke-width="1.2"/>
+  <text x="898" y="392" class="lane-label">KELUARAN RUTE</text>
+
+  <!-- Arrow Dijkstra -> Output Decision -->
+  <line x1="1017" y1="302" x2="1017" y2="410" stroke="#0F5C52" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Output 1: Rute Layak -->
+  <rect x="898" y="414" width="248" height="94" rx="6" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.6"/>
+  <text x="912" y="438" class="box-title" style="fill:#166534">✓ Rute Layak Ditemukan</text>
+  <text x="912" y="458" class="box-text" style="fill:#14532D">• Tampilkan rute skor terendah</text>
+  <text x="912" y="475" class="box-text" style="fill:#14532D">• Sertakan jarak, skor, &amp; titik sulit</text>
+  <text x="912" y="492" class="box-text" style="fill:#14532D">• Tampilkan peringatan bila ada</text>
+
+  <!-- Output 2: Semua Terblokir -->
+  <line x1="1022" y1="508" x2="1022" y2="534" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <text x="1032" y="526" class="edge-label-red">Jika semua jalur terblokir</text>
+
+  <rect x="898" y="538" width="248" height="86" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.6"/>
+  <text x="912" y="562" class="box-title" style="fill:#991B1B">✕ Tidak Ada Rute Layak</text>
+  <text x="912" y="582" class="box-text" style="fill:#7F1D1D">• Dilarang menampilkan jalur bahaya</text>
+  <text x="912" y="599" class="box-text" style="fill:#7F1D1D">• Tampilkan daftar penghalang</text>
+  <text x="912" y="614" class="box-text" style="fill:#7F1D1D">  secara transparan kepada pengguna</text>
+</svg>

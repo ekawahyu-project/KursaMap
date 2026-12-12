@@ -1,11 +1,11 @@
 /**
- * Deterministic synthetic seed generator for the KursaMap test area.
+ * Deterministic synthetic seed generator aligned with real Universitas Brawijaya campus streets.
  * Usage: pnpm seed            (reference date = today, UTC midnight)
  *        SEED_DATE=2026-12-11 pnpm seed
- * All coordinates are meter offsets from AREA.center, so changing the center and
- * re-running this script moves the whole test area. Every record is synthetic.
+ * All coordinates are meter offsets from AREA.center (scripts/ub-roads.json).
+ * Accessibility attributes are synthetic (`source: "synthetic"`).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AREA } from '../src/config/area';
@@ -14,10 +14,7 @@ import type { DemoUser, NodeData, Obstacle, Poi, Report, SegmentBase, Surface } 
 
 const DAY = 86_400_000;
 const RNG_SEED = 20_251_211;
-const COLS = 6;
-const ROWS = 5;
-const SPACING_X_M = 88;
-const SPACING_Y_M = 76;
+const __dir = dirname(fileURLToPath(import.meta.url));
 
 const refDate = process.env.SEED_DATE
   ? Date.parse(`${process.env.SEED_DATE}T00:00:00Z`)
@@ -39,62 +36,125 @@ const pick = <T>(items: readonly T[]): T => items[Math.floor(rand() * items.leng
 const iso = (ms: number) => new Date(ms).toISOString();
 const round6 = (n: number) => Math.round(n * 1e6) / 1e6;
 
-// ---------- nodes (organic campus-walkway layout, rotated slightly to match street grain) ----------
-const nodeId = (r: number, c: number) => `n-${r}-${c}`;
-const nodes: NodeData[] = [];
-const nodeLocal = new Map<string, { east: number; north: number }>();
-
-const ANGLE = -0.12; // subtle campus alignment tilt (radians)
-const COS_A = Math.cos(ANGLE);
-const SIN_A = Math.sin(ANGLE);
-
-for (let r = 0; r < ROWS; r++) {
-  for (let c = 0; c < COLS; c++) {
-    // Organic deterministic jitter so the network does not look like a rigid square grid.
-    const jitterX = Math.sin(r * 2.1 + c * 1.3) * 12;
-    const jitterY = Math.cos(r * 1.7 - c * 1.9) * 10;
-
-    const rawX = (c - (COLS - 1) / 2) * SPACING_X_M + jitterX;
-    let rawY = (r - (ROWS - 1) / 2) * SPACING_Y_M + jitterY;
-
-    // Gentle arch on row 0 middle nodes so the direct stairs shortcut (n-0-1 -> n-0-4)
-    // is genuinely shorter by distance while still looking like a natural curved promenade.
-    if (r === 0 && (c === 2 || c === 3)) rawY += 24;
-
-    const east = rawX * COS_A - rawY * SIN_A;
-    const north = rawX * SIN_A + rawY * COS_A;
-
-    const id = nodeId(r, c);
-    nodeLocal.set(id, { east, north });
-    const p = offsetToLatLng(AREA.center, east, north);
-    nodes.push({ id, lat: round6(p.lat), lng: round6(p.lng) });
-  }
+interface RawRoadData {
+  nodes: { id: string; east: number; north: number }[];
+  segments: { id: string; from: string; to: string; offsets: [number, number][] }[];
+  landmarks: {
+    gerbangVeteran: string;
+    perpus: string;
+    rektorat: string;
+    bundaran: string;
+    feb: string;
+    sakri: string;
+    filkom: string;
+  };
 }
 
-/** Creates a subtly curved 4-point polyline between two nodes so paths read like real walkways. */
-function curvedCoordinates(from: string, to: string, bendFactor: number): [number, number][] {
-  const a = nodeLocal.get(from)!;
-  const b = nodeLocal.get(to)!;
-  const dx = b.east - a.east;
-  const dy = b.north - a.north;
-  const len = Math.hypot(dx, dy) || 1;
-  // Perpendicular unit vector
-  const nx = -dy / len;
-  const ny = dx / len;
-  const offset = len * bendFactor;
+const raw: RawRoadData = JSON.parse(readFileSync(resolve(__dir, 'ub-roads.json'), 'utf8'));
+const lm = raw.landmarks;
 
-  const pts: [number, number][] = [];
-  for (const t of [0, 0.33, 0.67, 1]) {
-    const curve = Math.sin(Math.PI * t) * offset;
-    const east = a.east + dx * t + nx * curve;
-    const north = a.north + dy * t + ny * curve;
-    const ll = offsetToLatLng(AREA.center, east, north);
-    pts.push([round6(ll.lng), round6(ll.lat)]);
-  }
-  return pts;
+// ---------- nodes ----------
+const nodes: NodeData[] = raw.nodes.map((n) => {
+  const p = offsetToLatLng(AREA.center, n.east, n.north);
+  return { id: n.id, lat: round6(p.lat), lng: round6(p.lng) };
+});
+const nodeById = new Map(nodes.map((n) => [n.id, n]));
+
+// ---------- shortest path helper on raw geometry ----------
+interface RawSeg {
+  id: string;
+  from: string;
+  to: string;
+  coordinates: [number, number][];
+  lengthM: number;
 }
 
-// ---------- segments ----------
+const rawSegs: RawSeg[] = raw.segments.map((s) => {
+  const coordinates: [number, number][] = s.offsets.map(([e, n]) => {
+    const ll = offsetToLatLng(AREA.center, e, n);
+    return [round6(ll.lng), round6(ll.lat)];
+  });
+  return {
+    id: s.id,
+    from: s.from,
+    to: s.to,
+    coordinates,
+    lengthM: Math.round(polylineLengthM(coordinates) * 10) / 10,
+  };
+});
+
+function shortestPathSegs(start: string, goal: string, banned: Set<string>): string[] | null {
+  const dist = new Map<string, number>([[start, 0]]);
+  const prev = new Map<string, { node: string; segId: string }>();
+  const visited = new Set<string>();
+  const adj = new Map<string, { to: string; segId: string; len: number }[]>();
+  for (const s of rawSegs) {
+    if (banned.has(s.id)) continue;
+    if (!adj.has(s.from)) adj.set(s.from, []);
+    if (!adj.has(s.to)) adj.set(s.to, []);
+    adj.get(s.from)!.push({ to: s.to, segId: s.id, len: s.lengthM });
+    adj.get(s.to)!.push({ to: s.from, segId: s.id, len: s.lengthM });
+  }
+  while (true) {
+    let u: string | null = null;
+    let best = Infinity;
+    for (const [k, v] of dist) {
+      if (!visited.has(k) && v < best) {
+        best = v;
+        u = k;
+      }
+    }
+    if (!u || u === goal) break;
+    visited.add(u);
+    for (const e of adj.get(u) ?? []) {
+      const alt = best + e.len;
+      if (alt < (dist.get(e.to) ?? Infinity)) {
+        dist.set(e.to, alt);
+        prev.set(e.to, { node: u, segId: e.segId });
+      }
+    }
+  }
+  if (!prev.has(goal)) return null;
+  const out: string[] = [];
+  let cur = goal;
+  while (cur !== start) {
+    const step = prev.get(cur)!;
+    out.push(step.segId);
+    cur = step.node;
+  }
+  return out.reverse();
+}
+
+// Primary route R1: Gerbang Veteran -> FILKOM
+const r1Segs = shortestPathSegs(lm.gerbangVeteran, lm.filkom, new Set());
+if (!r1Segs || r1Segs.length === 0) throw new Error('No R1 path found in UB road graph');
+
+// Pick a non-bridge segment on R1 to be `seg-demo-1` so blocking it reroutes cleanly to R2.
+let demoSegRawId: string | null = null;
+let r2Segs: string[] | null = null;
+for (let i = r1Segs.length - 1; i >= 0; i--) {
+  const candidate = r1Segs[i]!;
+  const alt = shortestPathSegs(lm.gerbangVeteran, lm.filkom, new Set([candidate]));
+  if (alt && alt.length > 0) {
+    demoSegRawId = candidate;
+    r2Segs = alt;
+    break;
+  }
+}
+if (!demoSegRawId || !r2Segs) throw new Error('Could not find non-bridge seg-demo-1 on R1');
+
+const protectedIds = new Set([...r1Segs, ...r2Segs]);
+
+// Pick 4 distinct non-protected segments for scenario fixtures (PRD 5.3).
+const nonProtected = rawSegs.filter((s) => !protectedIds.has(s.id));
+// Prefer a segment touching Perpus UB for seg-temp-1 (just like the orange warning loop in reference).
+const nearPerpus = nonProtected.find((s) => s.from === lm.perpus || s.to === lm.perpus);
+const tempRawId = nearPerpus?.id ?? nonProtected[0]!.id;
+const restNonProtected = nonProtected.filter((s) => s.id !== tempRawId);
+const steepRawId = restNonProtected[0]!.id;
+const narrowRawId = restNonProtected[1]!.id;
+const unknownRawId = restNonProtected[2]!.id;
+
 interface Attrs {
   slopePct: number | null;
   widthCm: number | null;
@@ -119,48 +179,41 @@ const GOOD = (slope: number, width: number, verifiedDaysAgo: number): Attrs => (
 function randomAttrs(): Attrs {
   const freshness = rand();
   return {
-    slopePct: pick([-7, -5, -4, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7]),
-    widthCm: pick([90, 100, 110, 120, 130, 150, 180]),
-    surface: pick(['smooth', 'smooth', 'paved', 'paved', 'cracked', 'uneven', 'gravel', 'broken'] as const),
-    obstacle: rand() < 0.12 ? 'partial_permanent' : 'none',
+    slopePct: pick([-5, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7]),
+    widthCm: pick([110, 120, 140, 150, 160, 180]),
+    surface: pick(['smooth', 'smooth', 'paved', 'paved', 'cracked', 'uneven'] as const),
+    obstacle: rand() < 0.08 ? 'partial_permanent' : 'none',
     hasStairs: false,
     lastVerifiedAt:
-      freshness < 0.4
+      freshness < 0.45
         ? fresh(5 + Math.floor(rand() * 60))
-        : freshness < 0.75
-          ? fresh(100 + Math.floor(rand() * 200))
+        : freshness < 0.78
+          ? fresh(100 + Math.floor(rand() * 180))
           : null,
     obstacleExpiresAt: null,
   };
 }
 
-// Fixed attributes for scenario segments (PRD 5.3). Keys are default grid ids.
-const FIXED: Record<string, { id?: string; attrs: Attrs }> = {
-  // Row 0 = R1 (shorter demo route). seg-demo-1 is in good condition.
-  'h-0-0': { attrs: GOOD(1, 150, 6) },
-  'h-0-1': { attrs: GOOD(2, 150, 6) },
-  'h-0-2': { id: 'seg-demo-1', attrs: GOOD(1, 150, 4) },
-  'h-0-3': { attrs: GOOD(2, 150, 6) },
-  'h-0-4': { attrs: GOOD(1, 150, 6) },
-  // Row 1 plus the outer verticals = R2 (longer, also accessible).
-  'v-0-0': { attrs: GOOD(2, 140, 10) },
-  'v-0-5': { attrs: GOOD(-2, 140, 10) },
-  'h-1-0': { attrs: GOOD(1, 140, 12) },
-  'h-1-1': { attrs: GOOD(0, 140, 12) },
-  'h-1-2': { attrs: GOOD(1, 140, 12) },
-  'h-1-3': { attrs: GOOD(-1, 140, 12) },
-  'h-1-4': { attrs: GOOD(0, 140, 12) },
-  // Inner connectors: passable but slightly penalized, so R2 stays the clean detour.
-  'v-0-1': { attrs: { ...GOOD(2, 100, 15), surface: 'paved' } },
-  'v-0-4': { attrs: { ...GOOD(-2, 100, 15), surface: 'paved' } },
-  // 9% slope: forbidden for manual, allowed for electric.
-  'v-0-2': { id: 'seg-steep-1', attrs: { ...GOOD(9, 130, 20), surface: 'paved' } },
-  // 70 cm: forbidden for every profile.
-  'v-0-3': { id: 'seg-narrow-1', attrs: GOOD(1, 70, 20) },
-  // Incomplete data.
-  'h-3-1': {
-    id: 'seg-unknown-1',
-    attrs: {
+const segments: SegmentBase[] = rawSegs.map((s) => {
+  let id = s.id;
+  let attrs: Attrs;
+
+  if (s.id === demoSegRawId) {
+    id = 'seg-demo-1';
+    attrs = GOOD(1, 160, 4);
+  } else if (r1Segs.includes(s.id)) {
+    attrs = GOOD(1, 160, 6);
+  } else if (r2Segs.includes(s.id)) {
+    attrs = GOOD(2, 150, 10);
+  } else if (s.id === steepRawId) {
+    id = 'seg-steep-1';
+    attrs = { ...GOOD(9, 130, 20), surface: 'paved' };
+  } else if (s.id === narrowRawId) {
+    id = 'seg-narrow-1';
+    attrs = GOOD(1, 70, 20);
+  } else if (s.id === unknownRawId) {
+    id = 'seg-unknown-1';
+    attrs = {
       slopePct: null,
       widthCm: null,
       surface: 'unknown',
@@ -168,84 +221,70 @@ const FIXED: Record<string, { id?: string; attrs: Attrs }> = {
       hasStairs: false,
       lastVerifiedAt: null,
       obstacleExpiresAt: null,
-    },
-  },
-  // Temporary obstacle expiring 7 days after the reference date.
-  'h-2-3': {
-    id: 'seg-temp-1',
-    attrs: {
-      ...GOOD(2, 130, 3),
+    };
+  } else if (s.id === tempRawId) {
+    id = 'seg-temp-1';
+    attrs = {
+      ...GOOD(2, 140, 3),
       surface: 'paved',
       obstacle: 'partial_temporary',
       obstacleExpiresAt: iso(refDate + 7 * DAY),
-    },
-  },
-};
+    };
+  } else {
+    attrs = randomAttrs();
+  }
 
-const segments: SegmentBase[] = [];
-function addSegment(id: string, from: string, to: string, attrs: Attrs, bendFactor: number) {
-  const coordinates = curvedCoordinates(from, to, bendFactor);
-  segments.push({
+  return {
     id,
-    fromNode: from,
-    toNode: to,
-    coordinates,
-    lengthM: Math.round(polylineLengthM(coordinates) * 10) / 10,
+    fromNode: s.from,
+    toNode: s.to,
+    coordinates: s.coordinates,
+    lengthM: s.lengthM,
     ...attrs,
     source: 'synthetic',
-  });
-}
+  };
+});
 
-for (let r = 0; r < ROWS; r++) {
-  for (let c = 0; c < COLS - 1; c++) {
-    const key = `h-${r}-${c}`;
-    const attrs = randomAttrs();
-    const fixed = FIXED[key];
-    const bend = ((r + c) % 2 === 0 ? 1 : -1) * 0.045;
-    addSegment(fixed?.id ?? `seg-${key}`, nodeId(r, c), nodeId(r, c + 1), fixed?.attrs ?? attrs, bend);
-  }
-}
-for (let r = 0; r < ROWS - 1; r++) {
-  for (let c = 0; c < COLS; c++) {
-    const key = `v-${r}-${c}`;
-    const attrs = randomAttrs();
-    const fixed = FIXED[key];
-    const bend = ((r + c) % 2 === 0 ? -1 : 1) * 0.04;
-    addSegment(fixed?.id ?? `seg-${key}`, nodeId(r, c), nodeId(r + 1, c), fixed?.attrs ?? attrs, bend);
-  }
-}
-// Shortest A to B by distance, but it has stairs.
-addSegment(
-  'seg-stairs-1',
-  nodeId(0, 1),
-  nodeId(0, 4),
-  {
-    slopePct: null,
-    widthCm: 200,
-    surface: 'paved',
-    obstacle: 'none',
-    hasStairs: true,
-    lastVerifiedAt: fresh(30),
-    obstacleExpiresAt: null,
-  },
-  0,
-);
+// Diagonal stairs shortcut between Bundaran UB and FILKOM (geometrically shorter, forbidden).
+const nBundaran = nodeById.get(lm.bundaran)!;
+const nFilkom = nodeById.get(lm.filkom)!;
+const stairsCoords: [number, number][] = [
+  [nBundaran.lng, nBundaran.lat],
+  [nFilkom.lng, nFilkom.lat],
+];
+segments.push({
+  id: 'seg-stairs-1',
+  fromNode: lm.bundaran,
+  toNode: lm.filkom,
+  coordinates: stairsCoords,
+  lengthM: Math.round(polylineLengthM(stairsCoords) * 10) / 10,
+  slopePct: null,
+  widthCm: 200,
+  surface: 'paved',
+  obstacle: 'none',
+  hasStairs: true,
+  source: 'synthetic',
+  lastVerifiedAt: fresh(25),
+  obstacleExpiresAt: null,
+});
 
 // ---------- POIs ----------
-const nodeById = new Map(nodes.map((n) => [n.id, n]));
 function poi(id: string, name: string, category: Poi['category'], node: string): Poi {
   const n = nodeById.get(node)!;
   return { id, name, category, lat: n.lat, lng: n.lng, nodeId: node };
 }
+
 const pois: Poi[] = [
-  poi('poi-a', 'Titik A (Demo)', 'destination', nodeId(0, 0)),
-  poi('poi-b', 'Titik B (Demo)', 'destination', nodeId(0, 5)),
-  poi('poi-ramp', 'Ramp (simulasi)', 'ramp', nodeId(2, 1)),
-  poi('poi-elevator', 'Lift (simulasi)', 'elevator', nodeId(3, 4)),
-  poi('poi-toilet', 'Toilet disabilitas (simulasi)', 'accessible_toilet', nodeId(4, 2)),
-  poi('poi-parking', 'Parkir aksesibel (simulasi)', 'accessible_parking', nodeId(2, 0)),
-  poi('poi-c', 'Destinasi C (simulasi)', 'destination', nodeId(4, 5)),
-  poi('poi-d', 'Destinasi D (simulasi)', 'destination', nodeId(4, 0)),
+  poi('poi-a', 'Gerbang Veteran (Titik A)', 'destination', lm.gerbangVeteran),
+  poi('poi-b', 'FILKOM UB (Titik B)', 'destination', lm.filkom),
+  poi('poi-perpus', 'Perpus UB', 'destination', lm.perpus),
+  poi('poi-rektorat', 'Rektorat UB', 'destination', lm.rektorat),
+  poi('poi-feb', 'FEB UB', 'destination', lm.feb),
+  poi('poi-sakri', 'Samantha Krida (Sakri)', 'destination', lm.sakri),
+  poi('poi-ramp', 'Ramp Bundaran UB (simulasi)', 'ramp', lm.bundaran),
+  poi('poi-elevator', 'Lift Rektorat (simulasi)', 'elevator', lm.rektorat),
+  poi('poi-toilet', 'Toilet Disabilitas Perpus (simulasi)', 'accessible_toilet', lm.perpus),
+  poi('poi-parking', 'Parkir Aksesibel FEB (simulasi)', 'accessible_parking', lm.feb),
 ];
 
 // ---------- users ----------
@@ -259,13 +298,14 @@ const users: DemoUser[] = [
 ];
 
 // ---------- initial pending reports ----------
+const sampleIds = restNonProtected.slice(3, 6).map((s) => s.id);
 const reports: Report[] = [
   {
     id: 'rep-seed-1',
-    segmentId: 'seg-h-3-3',
+    segmentId: sampleIds[0] ?? 'seg-ub-1',
     authorId: 'u2',
     surface: 'cracked',
-    note: 'Permukaan retak di bagian tengah (contoh data simulasi).',
+    note: 'Permukaan trotoar retak di dekat persimpangan (contoh data simulasi).',
     photoCount: 0,
     photoNames: [],
     isTemporary: false,
@@ -274,10 +314,10 @@ const reports: Report[] = [
   },
   {
     id: 'rep-seed-2',
-    segmentId: 'seg-v-2-4',
+    segmentId: sampleIds[1] ?? 'seg-ub-2',
     authorId: 'u3',
     obstacle: 'partial_temporary',
-    note: 'Ada material bangunan menutup separuh jalur (contoh data simulasi).',
+    note: 'Ada perbaikan saluran air menutup separuh jalur (contoh data simulasi).',
     photoCount: 0,
     photoNames: [],
     isTemporary: true,
@@ -286,7 +326,7 @@ const reports: Report[] = [
   },
   {
     id: 'rep-seed-3',
-    segmentId: 'seg-h-4-1',
+    segmentId: sampleIds[2] ?? 'seg-ub-3',
     authorId: 'u5',
     widthCm: 85,
     photoCount: 0,
@@ -298,7 +338,7 @@ const reports: Report[] = [
 ];
 
 // ---------- write ----------
-const outDir = resolve(dirname(fileURLToPath(import.meta.url)), '../public/data');
+const outDir = resolve(__dir, '../public/data');
 mkdirSync(outDir, { recursive: true });
 const write = (name: string, data: unknown) =>
   writeFileSync(resolve(outDir, name), JSON.stringify(data, null, 2) + '\n');
@@ -308,5 +348,5 @@ write('pois.json', pois);
 write('users.json', users);
 write('reports.seed.json', reports);
 console.log(
-  `Seed written to ${outDir}: ${nodes.length} nodes, ${segments.length} segments, ${pois.length} POIs (ref ${iso(refDate)})`,
+  `UB road seed written: ${nodes.length} nodes, ${segments.length} segments, ${pois.length} POIs (R1=${r1Segs.length} segs, R2=${r2Segs.length} segs, demo=${demoSegRawId})`,
 );

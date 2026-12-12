@@ -28,9 +28,9 @@ export const t = {
   roles: { user: 'Pengguna', moderator: 'Moderator', manager: 'Pengelola' } satisfies Record<Role, string>,
 
   profiles: {
-    manual: 'Kursi roda manual',
-    electric: 'Kursi roda elektrik',
-    assisted: 'Dengan pendamping',
+    manual: 'Kursi roda manual (PUPR maks. 8,33%)',
+    electric: 'Kursi roda elektrik (maks. 10%)',
+    assisted: 'Dengan pendamping (PUPR maks. 8,33%)',
   } satisfies Record<WheelchairProfile, string>,
 
   feasibility: {
@@ -143,6 +143,18 @@ export const t = {
     blockingTitle: 'Segmen yang memutus jalur:',
     tryOtherProfile: 'Coba profil lain atau pilih titik berbeda.',
     mapLabel: 'Peta area uji dengan jalur berwarna sesuai kelayakan',
+    searchPlaceholder: 'Telusuri lokasi di UB…',
+    directions: 'Rute',
+    closeDirections: 'Tutup panel rute',
+    swapPoints: 'Tukar asal dan tujuan',
+    allCategories: 'Semua',
+    layers: 'Lapisan',
+    layerStandard: 'Standar',
+    layerSatellite: 'Satelit',
+    layerAccessibility: 'Jalur Akses',
+    layerLegend: 'Legenda',
+    recenter: 'Pusatkan ke UB',
+    puprBadge: 'Standar Permen PUPR 14/2017',
   },
 
   banner: {

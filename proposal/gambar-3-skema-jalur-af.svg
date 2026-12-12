@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: 700 20px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #18181B; }
+      .subtitle { font: 400 13px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #52525B; }
+      .node-text { font: 700 16px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+      .node-sub { font: 600 12px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #18181B; }
+      .lbl-bold { font: 700 13px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; }
+      .lbl-sub { font: 400 11.5px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #3F3F46; }
+      .card-title { font: 700 13px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #18181B; }
+      .card-text { font: 400 12px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #3F3F46; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="620"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">Gambar 3. Skema Uji Skenario Pemilihan Rute pada Jalur A–F</text>
+  <text x="36" y="64" class="subtitle">Perbandingan rute terpendek yang ditolak (80 m), jalur utama terpilih (100 m), dan jalur cadangan adaptif (130 m).</text>
+  <line x1="36" y1="80" x2="1164" y2="80" stroke="#D4D2CC" stroke-width="1"/>
+
+  <!-- Main canvas -->
+  <rect x="36" y="98" width="1128" height="330" rx="8" fill="#FAF9F6" stroke="#D4D2CC" stroke-width="1.2"/>
+
+  <!-- ROUTE 1: Shortest 80 m (A -> B -> F) REJECTED (Top arc, red dashed) -->
+  <path d="M 130 264 Q 340 132 595 144 Q 850 156 1070 264" fill="none" stroke="#DC2626" stroke-width="5" stroke-dasharray="10,7" stroke-linecap="round"/>
+
+  <!-- Label for 80 m rejected -->
+  <rect x="440" y="108" width="310" height="58" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="595" y="130" text-anchor="middle" class="lbl-bold" style="fill:#991B1B">✕ Jalur Terpendek: 80 m (DITOLAK)</text>
+  <text x="595" y="150" text-anchor="middle" class="lbl-sub" style="fill:#7F1D1D">A → B → F · Kemiringan 12% (&gt; batas 8,33%)</text>
+
+  <!-- ROUTE 2: Primary 100 m (A -> C -> D -> F) SELECTED (Middle path, thick teal) -->
+  <path d="M 130 264 L 420 264 L 780 264 L 1070 264" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 130 264 L 420 264 L 780 264 L 1070 264" fill="none" stroke="#0F5C52" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Label for 100 m primary -->
+  <rect x="435" y="210" width="330" height="44" rx="6" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="600" y="229" text-anchor="middle" class="lbl-bold" style="fill:#166534">✓ Jalur Utama Terpilih: 100 m</text>
+  <text x="600" y="245" text-anchor="middle" class="lbl-sub" style="fill:#14532D">A → C → D → F · Memenuhi syarat wajib (skor terendah)</text>
+
+  <!-- ROUTE 3: Backup 130 m (A -> E -> F) FALLBACK (Bottom arc, orange/slate solid) -->
+  <path d="M 130 264 Q 340 392 600 388 Q 860 384 1070 264" fill="none" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Label for 130 m backup -->
+  <rect x="425" y="352" width="350" height="58" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="600" y="374" text-anchor="middle" class="lbl-bold" style="fill:#9A3412">↻ Jalur Cadangan Adaptif: 130 m</text>
+  <text x="600" y="394" text-anchor="middle" class="lbl-sub" style="fill:#7C2D12">A → E → F · Dipakai bila jalur utama terblokir terverifikasi</text>
+
+  <!-- NODES -->
+  <!-- Node A (Origin) -->
+  <circle cx="130" cy="264" r="24" fill="#0F5C52" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="130" y="270" text-anchor="middle" class="node-text">A</text>
+  <text x="130" y="306" text-anchor="middle" class="node-sub">Titik Asal</text>
+
+  <!-- Node B (on 80 m path) -->
+  <circle cx="380" cy="166" r="17" fill="#991B1B" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="380" y="172" text-anchor="middle" class="node-text" style="font-size:13px">B</text>
+
+  <!-- Node C & D (on 100 m path) -->
+  <circle cx="420" cy="264" r="17" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="420" y="270" text-anchor="middle" class="node-text" style="font-size:13px">C</text>
+  <circle cx="780" cy="264" r="17" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="780" y="270" text-anchor="middle" class="node-text" style="font-size:13px">D</text>
+
+  <!-- Node E (on 130 m path) -->
+  <circle cx="380" cy="360" r="17" fill="#EA580C" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="380" y="366" text-anchor="middle" class="node-text" style="font-size:13px">E</text>
+
+  <!-- Node F (Destination) -->
+  <circle cx="1070" cy="264" r="24" fill="#18181B" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1070" y="270" text-anchor="middle" class="node-text">F</text>
+  <text x="1070" y="306" text-anchor="middle" class="node-sub">Titik Tujuan</text>
+
+  <!-- Scenario Summary Cards at Bottom -->
+  <rect x="36" y="448" width="270" height="142" rx="6" fill="#FFFFFF" stroke="#D4D2CC" stroke-width="1.3"/>
+  <text x="52" y="472" class="card-title" style="fill:#0F5C52">Skenario 1: Kondisi Normal</text>
+  <text x="52" y="494" class="card-text">• Jalur 80 m (12%) ditolak</text>
+  <text x="52" y="512" class="card-text">  otomatis oleh syarat wajib.</text>
+  <text x="52" y="534" class="card-text">• Sistem memilih jalur utama</text>
+  <text x="52" y="552" class="card-text" style="font-weight:600;fill:#166534">  100 m (A → C → D → F).</text>
+
+  <rect x="322" y="448" width="270" height="142" rx="6" fill="#FFFFFF" stroke="#D4D2CC" stroke-width="1.3"/>
+  <text x="338" y="472" class="card-title" style="fill:#9A3412">Skenario 2: Laporan Baru</text>
+  <text x="338" y="494" class="card-text">• Jalur utama 100 m mendapat</text>
+  <text x="338" y="512" class="card-text">  laporan warga berstatus baru.</text>
+  <text x="338" y="534" class="card-text">• Rute tetap 100 m, tetapi</text>
+  <text x="338" y="552" class="card-text" style="font-weight:600;fill:#9A3412">  disertai peringatan kehati-hatian.</text>
+
+  <rect x="608" y="448" width="270" height="142" rx="6" fill="#FFFFFF" stroke="#D4D2CC" stroke-width="1.3"/>
+  <text x="624" y="472" class="card-title" style="fill:#0F5C52">Skenario 3: Terverifikasi</text>
+  <text x="624" y="494" class="card-text">• Laporan pada jalur utama</text>
+  <text x="624" y="512" class="card-text">  diverifikasi oleh pengelola.</text>
+  <text x="624" y="534" class="card-text">• Sistem otomatis mengalihkan</text>
+  <text x="624" y="552" class="card-text" style="font-weight:600;fill:#0F5C52">  rute ke cadangan 130 m (A→E→F).</text>
+
+  <rect x="894" y="448" width="270" height="142" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3"/>
+  <text x="910" y="472" class="card-title" style="fill:#991B1B">Skenario 4: Semua Terblokir</text>
+  <text x="910" y="494" class="card-text">• Tidak ada jalur yang lolos</text>
+  <text x="910" y="512" class="card-text">  syarat keselamatan.</text>
+  <text x="910" y="534" class="card-text">• Tidak memaksa rute bahaya;</text>
+  <text x="910" y="552" class="card-text" style="font-weight:600;fill:#991B1B">  tampilkan daftar penghalang.</text>
+</svg>

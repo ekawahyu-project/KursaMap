@@ -1,12 +1,41 @@
-// All thresholds below are INITIAL ASSUMPTIONS for the simulation only.
-// They must be validated by the project owner against official standards
-// (e.g. Permen PUPR No. 14 Tahun 2017) before any use outside this prototype.
+// Accessibility thresholds aligned with Permen PUPR No. 14/PRT/M/2017
+// (Persyaratan Kemudahan Bangunan Gedung & Lingkungan).
+// - Max outdoor ramp longitudinal slope: 8.33% (1:12); gentle comfort threshold: 5% (1:20).
+// - Preferred two-way pedestrian sidewalk width: 150 cm; minimum single-wheelchair clear width: 90 cm.
+// - Max cross-slope: 3.49% (2 deg); max surface joint/bump: 1.25 cm; landing interval: 9 m.
+
+export const PUPR_STANDARDS = {
+  reference: 'Permen PUPR No. 14/PRT/M/2017',
+  maxOutdoorRampSlopePct: 8.33, // 1:12
+  comfortableSlopePct: 5.0, // 1:20
+  maxCrossSlopePct: 3.49, // 2 degrees
+  maxSurfaceBumpCm: 1.25,
+  minSidewalkWidthCm: 150,
+  minRampWidthCm: 120,
+  minClearWidthCm: 90,
+  landingIntervalM: 9,
+} as const;
 
 export const WHEELCHAIR_PROFILES = {
-  manual: { slopeSoftPct: 5, slopeHardPct: 8, minWidthCm: 90, preferredWidthCm: 120 },
-  electric: { slopeSoftPct: 6, slopeHardPct: 10, minWidthCm: 90, preferredWidthCm: 120 },
-  assisted: { slopeSoftPct: 5, slopeHardPct: 8, minWidthCm: 90, preferredWidthCm: 120 },
-} as const; // TODO: validasi ke standar resmi
+  manual: {
+    slopeSoftPct: PUPR_STANDARDS.comfortableSlopePct,
+    slopeHardPct: PUPR_STANDARDS.maxOutdoorRampSlopePct,
+    minWidthCm: PUPR_STANDARDS.minClearWidthCm,
+    preferredWidthCm: PUPR_STANDARDS.minSidewalkWidthCm,
+  },
+  electric: {
+    slopeSoftPct: 6,
+    slopeHardPct: 10,
+    minWidthCm: PUPR_STANDARDS.minClearWidthCm,
+    preferredWidthCm: PUPR_STANDARDS.minSidewalkWidthCm,
+  },
+  assisted: {
+    slopeSoftPct: PUPR_STANDARDS.comfortableSlopePct,
+    slopeHardPct: PUPR_STANDARDS.maxOutdoorRampSlopePct,
+    minWidthCm: PUPR_STANDARDS.minClearWidthCm,
+    preferredWidthCm: PUPR_STANDARDS.minSidewalkWidthCm,
+  },
+} as const;
 
 export const WEIGHTS = { slope: 1.0, width: 0.8, surface: 1.0, obstacle: 1.5 } as const;
 

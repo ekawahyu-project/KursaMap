@@ -1,7 +1,6 @@
-// Test area of the simulation (±500 m x 500 m) centered around Universitas Brawijaya, Malang,
-// as confirmed by the project owner. All seed coordinates are generated as meter offsets
-// from this center (run `pnpm seed` after changing). Segment data remains synthetic.
+// Test area of the simulation (±500 m x 500 m) centered on Universitas Brawijaya, Malang.
+// Road geometry is aligned with campus streets; accessibility attributes are synthetic.
 export const AREA = {
-  center: { lat: -7.9525, lng: 112.6139 },
-  zoom: 16.3,
+  center: { lat: -7.9532, lng: 112.6142 },
+  zoom: 16.5,
 } as const;

@@ -22,6 +22,7 @@ import type {
   SegmentBase,
   WheelchairProfile,
 } from '../types';
+import { FeasibilityBadge } from './FeasibilityBadge';
 
 setWorkerUrl(maplibreWorkerUrl);
 
@@ -44,6 +45,8 @@ export interface HeatmapPoint {
   weight: number;
 }
 
+type BaseLayerMode = 'standard' | 'satellite';
+
 interface Props {
   segments: SegmentBase[];
   pois?: Poi[];
@@ -55,7 +58,10 @@ interface Props {
   destination?: LatLng | null;
   heatmapPoints?: HeatmapPoint[];
   pickMode?: boolean;
+  showLayerControl?: boolean;
+  focusPoint?: LatLng | null;
   onSegmentClick?: (segmentId: string) => void;
+  onPoiClick?: (poi: Poi) => void;
   onMapClick?: (point: LatLng) => void;
   ariaLabel: string;
   heightClass?: string;
@@ -67,6 +73,8 @@ const LINE_COLORS: Record<Feasibility, string> = {
   impassable: '#DC2626',
   unknown: '#71717A',
 };
+
+const LEGEND_STATUSES: Feasibility[] = ['ok', 'difficult', 'impassable', 'unknown'];
 
 function segmentsToGeoJson(
   segments: SegmentBase[],
@@ -119,26 +127,44 @@ function heatmapToGeoJson(points?: HeatmapPoint[]): GeoFeatureCollection {
   };
 }
 
-function createPoiMarkerEl(poi: Poi): HTMLElement {
-  const isDemoEndpoint = poi.id === 'poi-a' || poi.id === 'poi-b';
-  const wrap = document.createElement('div');
-  wrap.className = 'flex items-center gap-1 pointer-events-auto select-none';
-  wrap.title = `${poi.name} (${t.poiCategory[poi.category]})`;
+function shortPoiLabel(poi: Poi): string {
+  return poi.name
+    .replace(/\s*\(Titik [AB]\)/i, '')
+    .replace(/\s*\(simulasi\)/i, '')
+    .trim();
+}
+
+function createPoiMarkerEl(poi: Poi, onClick?: (p: Poi) => void): HTMLElement {
+  const isMain = poi.category === 'destination';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'flex items-center gap-1.5 cursor-pointer select-none focus:outline-none';
+  btn.title = `${poi.name} (${t.poiCategory[poi.category]})`;
+  btn.setAttribute('aria-label', poi.name);
 
   const dot = document.createElement('span');
-  dot.className = isDemoEndpoint
-    ? 'inline-block h-3.5 w-3.5 rounded-full border-2 border-white bg-[#18181B] shadow-sm'
-    : 'inline-block h-2.5 w-2.5 rounded-full border-2 border-[#18181B] bg-white shadow-sm';
-  wrap.appendChild(dot);
+  dot.className = isMain
+    ? 'inline-block h-3.5 w-3.5 shrink-0 rounded-full border-2 border-white bg-[#18181B] shadow'
+    : 'inline-block h-3 w-3 shrink-0 rounded-full border-2 border-white bg-[#0F5C52] shadow';
+  btn.appendChild(dot);
 
-  if (isDemoEndpoint) {
+  if (isMain) {
     const label = document.createElement('span');
-    label.textContent = poi.id === 'poi-a' ? 'Titik A' : 'Titik B';
+    label.textContent = shortPoiLabel(poi);
     label.className =
-      'rounded border border-[#D4D2CC] bg-white/95 px-1.5 py-0.5 text-[11px] font-semibold text-[#18181B] shadow-sm';
-    wrap.appendChild(label);
+      poi.id === 'poi-a'
+        ? 'rounded-md border border-[#0F5C52] bg-[#0F5C52] px-2 py-0.5 text-xs font-semibold text-white shadow'
+        : 'rounded-md border border-[#D4D2CC] bg-white/95 px-2 py-0.5 text-xs font-semibold text-[#18181B] shadow-sm hover:border-[#0F5C52]';
+    btn.appendChild(label);
   }
-  return wrap;
+
+  if (onClick) {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      onClick(poi);
+    });
+  }
+  return btn;
 }
 
 function createEndpointEl(letter: 'A' | 'B'): HTMLElement {
@@ -146,8 +172,8 @@ function createEndpointEl(letter: 'A' | 'B'): HTMLElement {
   el.textContent = letter;
   el.className =
     letter === 'A'
-      ? 'flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#0F5C52] text-xs font-bold text-white shadow'
-      : 'flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#18181B] text-xs font-bold text-white shadow';
+      ? 'flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#0F5C52] text-xs font-bold text-white shadow-md'
+      : 'flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#18181B] text-xs font-bold text-white shadow-md';
   return el;
 }
 
@@ -179,10 +205,13 @@ export function MapView({
   destination,
   heatmapPoints,
   pickMode = false,
+  showLayerControl = false,
+  focusPoint,
   onSegmentClick,
+  onPoiClick,
   onMapClick,
   ariaLabel,
-  heightClass = 'h-[440px] lg:h-[580px]',
+  heightClass = 'h-full w-full',
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -192,6 +221,7 @@ export function MapView({
   const hoverPopupRef = useRef<Popup | null>(null);
 
   const onSegmentClickRef = useRef(onSegmentClick);
+  const onPoiClickRef = useRef(onPoiClick);
   const onMapClickRef = useRef(onMapClick);
   const pickModeRef = useRef(pickMode);
   const segmentsRef = useRef(segments);
@@ -199,6 +229,7 @@ export function MapView({
   const nowRef = useRef(now);
 
   onSegmentClickRef.current = onSegmentClick;
+  onPoiClickRef.current = onPoiClick;
   onMapClickRef.current = onMapClick;
   pickModeRef.current = pickMode;
   segmentsRef.current = segments;
@@ -208,6 +239,11 @@ export function MapView({
   const [mapError, setMapError] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+
+  const [baseLayer, setBaseLayer] = useState<BaseLayerMode>('standard');
+  const [showAccessOverlay, setShowAccessOverlay] = useState(true);
+  const [showLegend, setShowLegend] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -229,6 +265,14 @@ export function MapView({
               tileSize: 256,
               attribution: '© OpenStreetMap contributors',
             },
+            satellite: {
+              type: 'raster',
+              tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+              ],
+              tileSize: 256,
+              attribution: 'Tiles © Esri',
+            },
           },
           layers: [
             {
@@ -240,7 +284,14 @@ export function MapView({
               id: 'osm-tiles',
               type: 'raster',
               source: 'osm',
-              paint: { 'raster-opacity': 0.92, 'raster-saturation': -0.18 },
+              paint: { 'raster-opacity': 0.96, 'raster-saturation': -0.1 },
+            },
+            {
+              id: 'satellite-tiles',
+              type: 'raster',
+              source: 'satellite',
+              layout: { visibility: 'none' },
+              paint: { 'raster-opacity': 0.96 },
             },
           ],
         },
@@ -250,10 +301,10 @@ export function MapView({
       return;
     }
 
-    map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
     map.addControl(
       new AttributionControl({
-        compact: false,
+        compact: true,
         customAttribution: '© OpenStreetMap contributors',
       }),
       'bottom-right',
@@ -282,7 +333,6 @@ export function MapView({
         data: heatmapToGeoJson(heatmapPoints),
       });
 
-      // Invisible wider hit target for touch & click accessibility.
       map.addLayer({
         id: 'segments-hit',
         type: 'line',
@@ -291,7 +341,6 @@ export function MapView({
         paint: { 'line-width': 20, 'line-opacity': 0 },
       });
 
-      // Crisp white casing so accessibility colors stay legible over OSM roads/buildings.
       map.addLayer({
         id: 'segments-casing',
         type: 'line',
@@ -299,32 +348,37 @@ export function MapView({
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-color': '#FFFFFF',
-          'line-width': ['case', ['==', ['get', 'selected'], 1], 10, 7.5],
-          'line-opacity': 0.92,
+          'line-width': ['case', ['==', ['get', 'selected'], 1], 9, 6],
+          'line-opacity': 0.85,
         },
       });
 
+      // Normal accessible/difficult/unknown road segments
       map.addLayer({
         id: 'segments-line',
         type: 'line',
         source: 'segments',
+        filter: ['!=', ['get', 'status'], 'impassable'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-color': ['get', 'color'],
-          'line-width': ['case', ['==', ['get', 'selected'], 1], 6.5, 4.2],
-          'line-opacity': 0.95,
+          'line-width': ['case', ['==', ['get', 'selected'], 1], 6, 3.6],
+          'line-opacity': 0.88,
         },
       });
 
+      // Impassable / stairs segments shown as crisp red dashed line (like Image 3)
       map.addLayer({
-        id: 'segments-impassable-dash',
+        id: 'segments-impassable',
         type: 'line',
         source: 'segments',
         filter: ['==', ['get', 'status'], 'impassable'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': '#FFFFFF',
-          'line-width': 1.6,
-          'line-dasharray': [2, 2],
+          'line-color': '#DC2626',
+          'line-width': 4,
+          'line-dasharray': [2.2, 2],
+          'line-opacity': 0.92,
         },
       });
 
@@ -353,12 +407,13 @@ export function MapView({
         },
       });
 
+      // Selected active route (prominent teal with white casing)
       map.addLayer({
         id: 'route-casing',
         type: 'line',
         source: 'route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#FFFFFF', 'line-width': 12 },
+        paint: { 'line-color': '#FFFFFF', 'line-width': 11.5 },
       });
 
       map.addLayer({
@@ -369,13 +424,12 @@ export function MapView({
         paint: { 'line-color': '#0F5C52', 'line-width': 7 },
       });
 
-      // Fit nicely around all segments on initial load.
       if (segmentsRef.current.length > 0) {
         const bounds = new LngLatBounds();
         for (const s of segmentsRef.current) {
           for (const c of s.coordinates) bounds.extend(c);
         }
-        map.fitBounds(bounds, { padding: 48, maxZoom: 17, duration: 0 });
+        map.fitBounds(bounds, { padding: { top: 80, bottom: 72, left: 60, right: 60 }, maxZoom: 17, duration: 0 });
       }
 
       map.on('mousemove', 'segments-hit', (e) => {
@@ -439,9 +493,26 @@ export function MapView({
       map.remove();
       mapRef.current = null;
     };
-    // Initialize map once; subsequent updates push GeoJSON data to existing sources.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Sync base layer visibility (Standard OSM vs Satellite)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !readyRef.current) return;
+    map.setLayoutProperty('osm-tiles', 'visibility', baseLayer === 'standard' ? 'visible' : 'none');
+    map.setLayoutProperty('satellite-tiles', 'visibility', baseLayer === 'satellite' ? 'visible' : 'none');
+  }, [baseLayer, mapReady]);
+
+  // Sync accessibility overlay visibility
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !readyRef.current) return;
+    const vis = showAccessOverlay ? 'visible' : 'none';
+    for (const id of ['segments-casing', 'segments-line', 'segments-impassable']) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
+    }
+  }, [showAccessOverlay, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -455,6 +526,10 @@ export function MapView({
     const map = mapRef.current;
     if (!map || !readyRef.current) return;
     (map.getSource('route') as GeoJSONSource | undefined)?.setData(routeToGeoJson(activeRoute));
+    // Dim non-route segments slightly when an active route is displayed so the route pops cleanly.
+    if (map.getLayer('segments-line')) {
+      map.setPaintProperty('segments-line', 'line-opacity', activeRoute ? 0.45 : 0.88);
+    }
   }, [activeRoute, mapReady]);
 
   useEffect(() => {
@@ -463,19 +538,23 @@ export function MapView({
     (map.getSource('heatmap') as GeoJSONSource | undefined)?.setData(heatmapToGeoJson(heatmapPoints));
   }, [heatmapPoints, mapReady]);
 
-  // Render clean HTML markers for POIs so labels work without external glyph servers.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !readyRef.current || !focusPoint) return;
+    map.easeTo({ center: [focusPoint.lng, focusPoint.lat], zoom: 17, duration: 400 });
+  }, [focusPoint, mapReady]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !readyRef.current) return;
     for (const m of poiMarkersRef.current) m.remove();
     poiMarkersRef.current = pois.map((poi) =>
-      new Marker({ element: createPoiMarkerEl(poi), anchor: 'left' })
+      new Marker({ element: createPoiMarkerEl(poi, onPoiClickRef.current), anchor: 'left' })
         .setLngLat([poi.lng, poi.lat])
         .addTo(map),
     );
   }, [pois, mapReady]);
 
-  // Render A / B origin & destination badges.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !readyRef.current) return;
@@ -504,6 +583,20 @@ export function MapView({
     map.getCanvas().style.cursor = pickMode ? 'crosshair' : '';
   }, [pickMode, mapReady]);
 
+  const handleRecenter = () => {
+    const map = mapRef.current;
+    if (!map || !readyRef.current) return;
+    if (segmentsRef.current.length > 0) {
+      const bounds = new LngLatBounds();
+      for (const s of segmentsRef.current) {
+        for (const c of s.coordinates) bounds.extend(c);
+      }
+      map.fitBounds(bounds, { padding: { top: 80, bottom: 72, left: 60, right: 60 }, maxZoom: 17, duration: 350 });
+    } else {
+      map.easeTo({ center: [AREA.center.lng, AREA.center.lat], zoom: AREA.zoom, duration: 350 });
+    }
+  };
+
   if (mapError) {
     return (
       <div
@@ -521,20 +614,141 @@ export function MapView({
     <div
       role="region"
       aria-label={ariaLabel}
-      className={`relative overflow-hidden rounded-md border border-[#D4D2CC] bg-[#F2F0EB] ${heightClass}`}
+      className={`relative overflow-hidden bg-[#F2F0EB] ${heightClass}`}
     >
       <div ref={containerRef} className="h-full w-full" />
 
-      <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-2">
-        <span className="rounded border border-[#D4D2CC] bg-white/95 px-2.5 py-1 text-xs font-medium text-[#18181B]">
-          {t.simulatedData}
-        </span>
-        {tilesFailed && (
-          <span className="rounded border border-[#FDBA74] bg-[#FFEDD5] px-2.5 py-1 text-xs font-medium text-[#9A3412]">
+      {tilesFailed && (
+        <div className="pointer-events-none absolute left-1/2 top-16 z-20 -translate-x-1/2">
+          <span className="rounded border border-[#FDBA74] bg-[#FFEDD5] px-2.5 py-1 text-xs font-medium text-[#9A3412] shadow-sm">
             {t.errors.tilesFailed}
           </span>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Google Maps style bottom-left Lapisan (Layer Switcher) */}
+      {showLayerControl && (
+        <div className="absolute bottom-4 left-4 z-20 flex items-end gap-2">
+          <button
+            type="button"
+            onClick={() => setLayersOpen((o) => !o)}
+            aria-expanded={layersOpen}
+            className="flex h-[68px] w-[68px] flex-col items-center justify-end overflow-hidden rounded-xl border-2 border-white bg-[#18181B] p-1.5 text-white shadow-md transition-transform hover:scale-[1.02]"
+            style={{
+              backgroundImage:
+                baseLayer === 'standard'
+                  ? 'linear-gradient(135deg, #2C4A3E 0%, #1F332B 55%, #0F5C52 100%)'
+                  : 'linear-gradient(135deg, #E6F2F0 0%, #D4E4DC 55%, #B8D2C6 100%)',
+            }}
+          >
+            <span className="rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-white">
+              {t.home.layers}
+            </span>
+          </button>
+
+          {layersOpen && (
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#D4D2CC] bg-white p-2.5 shadow-lg">
+              <button
+                type="button"
+                onClick={() => setBaseLayer('standard')}
+                aria-pressed={baseLayer === 'standard'}
+                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                  baseLayer === 'standard'
+                    ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
+                    : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
+                }`}
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z" />
+                  <path d="M9 3v15M15 6v15" />
+                </svg>
+                <span>{t.home.layerStandard}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setBaseLayer('satellite')}
+                aria-pressed={baseLayer === 'satellite'}
+                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                  baseLayer === 'satellite'
+                    ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
+                    : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
+                }`}
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 010 18M12 3a13 13 0 000 18" />
+                </svg>
+                <span>{t.home.layerSatellite}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowAccessOverlay((v) => !v)}
+                aria-pressed={showAccessOverlay}
+                className={`flex min-h-[56px] w-[78px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                  showAccessOverlay
+                    ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
+                    : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
+                }`}
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="6" cy="18" r="2.5" />
+                  <circle cx="18" cy="6" r="2.5" />
+                  <path d="M8.5 18H13a3 3 0 003-3V8.5" />
+                </svg>
+                <span>{t.home.layerAccessibility}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowLegend((v) => !v)}
+                aria-pressed={showLegend}
+                className={`flex min-h-[56px] w-[72px] flex-col items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                  showLegend
+                    ? 'border-2 border-[#0F5C52] bg-[#E6F2F0] text-[#0F5C52]'
+                    : 'border-[#D4D2CC] bg-[#FAF9F6] text-[#18181B] hover:bg-[#F2F0EB]'
+                }`}
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h10" />
+                </svg>
+                <span>{t.home.layerLegend}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Floating compact legend when toggled or on non-layerControl maps */}
+      {showLayerControl && showLegend && (
+        <div
+          aria-label={t.home.legend}
+          className="absolute bottom-24 left-4 z-20 flex max-w-md flex-wrap items-center gap-1.5 rounded-xl border border-[#D4D2CC] bg-white/95 p-3 text-xs shadow-md"
+        >
+          <span className="w-full font-semibold text-[#18181B]">{t.home.legend}</span>
+          {LEGEND_STATUSES.map((st) => (
+            <FeasibilityBadge key={st} status={st} compact />
+          ))}
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#0F5C52] bg-[#E6F2F0] px-2 py-0.5 font-medium text-[#0F5C52]">
+            <span aria-hidden="true" className="inline-block h-1.5 w-4 rounded-sm bg-[#0F5C52]" />
+            <span>{t.home.legendRoute}</span>
+          </span>
+        </div>
+      )}
+
+      {/* Recenter button above MapLibre zoom controls */}
+      {showLayerControl && (
+        <button
+          type="button"
+          onClick={handleRecenter}
+          aria-label={t.home.recenter}
+          title={t.home.recenter}
+          className="absolute bottom-[106px] right-[10px] z-20 flex h-[30px] w-[30px] items-center justify-center rounded bg-white text-sm font-bold text-[#18181B] shadow ring-1 ring-black/15 hover:bg-[#F2F0EB]"
+        >
+          ⌖
+        </button>
+      )}
 
       {!mapReady && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#F2F0EB]/80 text-sm text-[#52525B]">

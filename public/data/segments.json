@@ -1,891 +1,19 @@
 [
   {
-    "id": "seg-h-0-0",
-    "fromNode": "n-0-0",
-    "toNode": "n-0-1",
-    "coordinates": [
-      [
-        112.611762,
-        -7.953531
-      ],
-      [
-        112.612063,
-        -7.953571
-      ],
-      [
-        112.612363,
-        -7.953648
-      ],
-      [
-        112.612645,
-        -7.953756
-      ]
-    ],
-    "lengthM": 100.9,
-    "slopePct": 1,
-    "widthCm": 150,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-0-1",
-    "fromNode": "n-0-1",
-    "toNode": "n-0-2",
-    "coordinates": [
-      [
-        112.612645,
-        -7.953756
-      ],
-      [
-        112.612901,
-        -7.953758
-      ],
-      [
-        112.613162,
-        -7.95373
-      ],
-      [
-        112.613411,
-        -7.953673
-      ]
-    ],
-    "lengthM": 85.2,
-    "slopePct": 2,
-    "widthCm": 150,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-demo-1",
-    "fromNode": "n-0-2",
-    "toNode": "n-0-3",
-    "coordinates": [
-      [
-        112.613411,
-        -7.953673
-      ],
-      [
-        112.613633,
-        -7.953625
-      ],
-      [
-        112.613865,
-        -7.953602
-      ],
-      [
-        112.614092,
-        -7.953607
-      ]
-    ],
-    "lengthM": 75.7,
-    "slopePct": 1,
-    "widthCm": 150,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-07T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-0-3",
-    "fromNode": "n-0-3",
-    "toNode": "n-0-4",
-    "coordinates": [
-      [
-        112.614092,
-        -7.953607
-      ],
-      [
-        112.614322,
-        -7.953754
-      ],
-      [
-        112.614574,
-        -7.953875
-      ],
-      [
-        112.614832,
-        -7.953965
-      ]
-    ],
-    "lengthM": 91.1,
-    "slopePct": 2,
-    "widthCm": 150,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-0-4",
-    "fromNode": "n-0-4",
-    "toNode": "n-0-5",
-    "coordinates": [
-      [
-        112.614832,
-        -7.953965
-      ],
-      [
-        112.615137,
-        -7.954004
-      ],
-      [
-        112.615443,
-        -7.954079
-      ],
-      [
-        112.615731,
-        -7.954186
-      ]
-    ],
-    "lengthM": 102.5,
-    "slopePct": 1,
-    "widthCm": 150,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-1-0",
-    "fromNode": "n-1-0",
-    "toNode": "n-1-1",
-    "coordinates": [
-      [
-        112.611926,
-        -7.952964
-      ],
-      [
-        112.612153,
-        -7.952984
-      ],
-      [
-        112.612385,
-        -7.952978
-      ],
-      [
-        112.61261,
-        -7.952946
-      ]
-    ],
-    "lengthM": 75.7,
-    "slopePct": 1,
-    "widthCm": 140,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-29T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-1-1",
-    "fromNode": "n-1-1",
-    "toNode": "n-1-2",
-    "coordinates": [
-      [
-        112.61261,
-        -7.952946
-      ],
-      [
-        112.612849,
-        -7.952991
-      ],
-      [
-        112.613086,
-        -7.953065
-      ],
-      [
-        112.613307,
-        -7.953163
-      ]
-    ],
-    "lengthM": 80.8,
-    "slopePct": 0,
-    "widthCm": 140,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-29T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-1-2",
-    "fromNode": "n-1-2",
-    "toNode": "n-1-3",
-    "coordinates": [
-      [
-        112.613307,
-        -7.953163
-      ],
-      [
-        112.613589,
-        -7.953235
-      ],
-      [
-        112.613885,
-        -7.953275
-      ],
-      [
-        112.614177,
-        -7.953281
-      ]
-    ],
-    "lengthM": 97.1,
-    "slopePct": 1,
-    "widthCm": 140,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-29T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-1-3",
-    "fromNode": "n-1-3",
-    "toNode": "n-1-4",
-    "coordinates": [
-      [
-        112.614177,
-        -7.953281
-      ],
-      [
-        112.614483,
-        -7.953234
-      ],
-      [
-        112.6148,
-        -7.953224
-      ],
-      [
-        112.615109,
-        -7.953249
-      ]
-    ],
-    "lengthM": 103.2,
-    "slopePct": -1,
-    "widthCm": 140,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-29T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-1-4",
-    "fromNode": "n-1-4",
-    "toNode": "n-1-5",
-    "coordinates": [
-      [
-        112.615109,
-        -7.953249
-      ],
-      [
-        112.615357,
-        -7.953335
-      ],
-      [
-        112.61562,
-        -7.953393
-      ],
-      [
-        112.615881,
-        -7.95342
-      ]
-    ],
-    "lengthM": 87.5,
-    "slopePct": 0,
-    "widthCm": 140,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-29T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-2-0",
-    "fromNode": "n-2-0",
-    "toNode": "n-2-1",
-    "coordinates": [
-      [
-        112.611812,
-        -7.952338
-      ],
-      [
-        112.612083,
-        -7.952308
-      ],
-      [
-        112.612363,
-        -7.95231
-      ],
-      [
-        112.612634,
-        -7.952342
-      ]
-    ],
-    "lengthM": 90.9,
-    "slopePct": -7,
-    "widthCm": 90,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": null,
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-2-1",
-    "fromNode": "n-2-1",
-    "toNode": "n-2-2",
-    "coordinates": [
-      [
-        112.612634,
-        -7.952342
-      ],
-      [
-        112.612941,
-        -7.95239
-      ],
-      [
-        112.613258,
-        -7.952401
-      ],
-      [
-        112.613567,
-        -7.952377
-      ]
-    ],
-    "lengthM": 103.3,
-    "slopePct": -2,
-    "widthCm": 130,
-    "surface": "paved",
-    "obstacle": "partial_permanent",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-06-03T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-2-2",
-    "fromNode": "n-2-2",
-    "toNode": "n-2-3",
-    "coordinates": [
-      [
-        112.613567,
-        -7.952377
-      ],
-      [
-        112.613849,
-        -7.952425
-      ],
-      [
-        112.614131,
-        -7.952508
-      ],
-      [
-        112.614394,
-        -7.952619
-      ]
-    ],
-    "lengthM": 95.4,
-    "slopePct": -1,
-    "widthCm": 100,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-05-28T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-temp-1",
-    "fromNode": "n-2-3",
-    "toNode": "n-2-4",
-    "coordinates": [
-      [
-        112.614394,
-        -7.952619
-      ],
-      [
-        112.61462,
-        -7.952668
-      ],
-      [
-        112.614856,
-        -7.952691
-      ],
-      [
-        112.615087,
-        -7.952686
-      ]
-    ],
-    "lengthM": 77,
-    "slopePct": 2,
-    "widthCm": 130,
-    "surface": "paved",
-    "obstacle": "partial_temporary",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-08T00:00:00.000Z",
-    "obstacleExpiresAt": "2026-12-18T00:00:00.000Z",
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-2-4",
-    "fromNode": "n-2-4",
-    "toNode": "n-2-5",
-    "coordinates": [
-      [
-        112.615087,
-        -7.952686
-      ],
-      [
-        112.615317,
-        -7.952643
-      ],
-      [
-        112.615557,
-        -7.952626
-      ],
-      [
-        112.615791,
-        -7.952637
-      ]
-    ],
-    "lengthM": 78.1,
-    "slopePct": -1,
-    "widthCm": 110,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-09T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-3-0",
-    "fromNode": "n-3-0",
-    "toNode": "n-3-1",
-    "coordinates": [
-      [
-        112.612005,
-        -7.951551
-      ],
-      [
-        112.612287,
-        -7.951661
-      ],
-      [
-        112.612587,
-        -7.951739
-      ],
-      [
-        112.612886,
-        -7.951781
-      ]
-    ],
-    "lengthM": 100.8,
-    "slopePct": 6,
-    "widthCm": 130,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-10-22T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-unknown-1",
-    "fromNode": "n-3-1",
-    "toNode": "n-3-2",
-    "coordinates": [
-      [
-        112.612886,
-        -7.951781
-      ],
-      [
-        112.613135,
-        -7.951744
-      ],
-      [
-        112.613392,
-        -7.951736
-      ],
-      [
-        112.613643,
-        -7.951757
-      ]
-    ],
-    "lengthM": 83.8,
-    "slopePct": null,
-    "widthCm": null,
-    "surface": "unknown",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": null,
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-3-2",
-    "fromNode": "n-3-2",
-    "toNode": "n-3-3",
-    "coordinates": [
-      [
-        112.613643,
-        -7.951757
-      ],
-      [
-        112.613863,
-        -7.951792
-      ],
-      [
-        112.61409,
-        -7.951802
-      ],
-      [
-        112.614313,
-        -7.951786
-      ]
-    ],
-    "lengthM": 74.2,
-    "slopePct": -7,
-    "widthCm": 120,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-19T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-3-3",
-    "fromNode": "n-3-3",
-    "toNode": "n-3-4",
-    "coordinates": [
-      [
-        112.614313,
-        -7.951786
-      ],
-      [
-        112.614572,
-        -7.951835
-      ],
-      [
-        112.614829,
-        -7.951916
-      ],
-      [
-        112.615069,
-        -7.952024
-      ]
-    ],
-    "lengthM": 87.8,
-    "slopePct": 4,
-    "widthCm": 130,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-10-30T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-3-4",
-    "fromNode": "n-3-4",
-    "toNode": "n-3-5",
-    "coordinates": [
-      [
-        112.615069,
-        -7.952024
-      ],
-      [
-        112.61537,
-        -7.95208
-      ],
-      [
-        112.615682,
-        -7.952103
-      ],
-      [
-        112.615988,
-        -7.952089
-      ]
-    ],
-    "lengthM": 101.9,
-    "slopePct": 2,
-    "widthCm": 180,
-    "surface": "uneven",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-22T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-4-0",
-    "fromNode": "n-4-0",
-    "toNode": "n-4-1",
-    "coordinates": [
-      [
-        112.612184,
-        -7.950839
-      ],
-      [
-        112.612408,
-        -7.950861
-      ],
-      [
-        112.612634,
-        -7.950909
-      ],
-      [
-        112.612848,
-        -7.950981
-      ]
-    ],
-    "lengthM": 75.1,
-    "slopePct": 2,
-    "widthCm": 110,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-02-16T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-4-1",
-    "fromNode": "n-4-1",
-    "toNode": "n-4-2",
-    "coordinates": [
-      [
-        112.612848,
-        -7.950981
-      ],
-      [
-        112.613072,
-        -7.95107
-      ],
-      [
-        112.613311,
-        -7.951135
-      ],
-      [
-        112.61355,
-        -7.951171
-      ]
-    ],
-    "lengthM": 80.5,
-    "slopePct": 0,
-    "widthCm": 90,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-08-26T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-4-2",
-    "fromNode": "n-4-2",
-    "toNode": "n-4-3",
-    "coordinates": [
-      [
-        112.61355,
-        -7.951171
-      ],
-      [
-        112.613842,
-        -7.951129
-      ],
-      [
-        112.614144,
-        -7.95112
-      ],
-      [
-        112.614438,
-        -7.951146
-      ]
-    ],
-    "lengthM": 98.3,
-    "slopePct": 4,
-    "widthCm": 150,
-    "surface": "uneven",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-10-18T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-4-3",
-    "fromNode": "n-4-3",
-    "toNode": "n-4-4",
-    "coordinates": [
-      [
-        112.614438,
-        -7.951146
-      ],
-      [
-        112.614738,
-        -7.95121
-      ],
-      [
-        112.61505,
-        -7.95124
-      ],
-      [
-        112.615356,
-        -7.951234
-      ]
-    ],
-    "lengthM": 102,
-    "slopePct": -5,
-    "widthCm": 150,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-02-26T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-h-4-4",
-    "fromNode": "n-4-4",
-    "toNode": "n-4-5",
-    "coordinates": [
-      [
-        112.615356,
-        -7.951234
-      ],
-      [
-        112.615616,
-        -7.951283
-      ],
-      [
-        112.615875,
-        -7.951363
-      ],
-      [
-        112.616117,
-        -7.95147
-      ]
-    ],
-    "lengthM": 88.2,
-    "slopePct": 7,
-    "widthCm": 120,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-08-19T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-0-0",
-    "fromNode": "n-0-0",
-    "toNode": "n-1-0",
-    "coordinates": [
-      [
-        112.611762,
-        -7.953531
-      ],
-      [
-        112.611836,
-        -7.95335
-      ],
-      [
-        112.611892,
-        -7.953157
-      ],
-      [
-        112.611926,
-        -7.952964
-      ]
-    ],
-    "lengthM": 65.8,
-    "slopePct": 2,
-    "widthCm": 140,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-0-1",
-    "fromNode": "n-0-1",
-    "toNode": "n-1-1",
-    "coordinates": [
-      [
-        112.612645,
-        -7.953756
-      ],
-      [
-        112.612606,
-        -7.95349
-      ],
-      [
-        112.612594,
-        -7.953214
-      ],
-      [
-        112.61261,
-        -7.952946
-      ]
-    ],
-    "lengthM": 90.5,
-    "slopePct": 2,
-    "widthCm": 100,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-26T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
     "id": "seg-steep-1",
-    "fromNode": "n-0-2",
-    "toNode": "n-1-2",
+    "fromNode": "ub-0",
+    "toNode": "ub-58",
     "coordinates": [
       [
-        112.613411,
-        -7.953673
+        112.613396,
+        -7.955655
       ],
       [
-        112.613395,
-        -7.953501
-      ],
-      [
-        112.613359,
-        -7.953328
-      ],
-      [
-        112.613307,
-        -7.953163
+        112.613324,
+        -7.955644
       ]
     ],
-    "lengthM": 58.1,
+    "lengthM": 8,
     "slopePct": 9,
     "widthCm": 130,
     "surface": "paved",
@@ -897,27 +25,43 @@
   },
   {
     "id": "seg-narrow-1",
-    "fromNode": "n-0-3",
-    "toNode": "n-1-3",
+    "fromNode": "ub-0",
+    "toNode": "ub-2",
     "coordinates": [
       [
-        112.614092,
-        -7.953607
+        112.613396,
+        -7.955655
       ],
       [
-        112.614109,
-        -7.953496
+        112.613434,
+        -7.955351
       ],
       [
-        112.614137,
-        -7.953385
+        112.613465,
+        -7.955148
       ],
       [
-        112.614177,
-        -7.953281
+        112.613474,
+        -7.955084
+      ],
+      [
+        112.613498,
+        -7.955
+      ],
+      [
+        112.613533,
+        -7.954913
+      ],
+      [
+        112.613663,
+        -7.954631
+      ],
+      [
+        112.613759,
+        -7.954454
       ]
     ],
-    "lengthM": 37.6,
+    "lengthM": 141,
     "slopePct": 1,
     "widthCm": 70,
     "surface": "smooth",
@@ -928,31 +72,479 @@
     "source": "synthetic"
   },
   {
-    "id": "seg-v-0-4",
-    "fromNode": "n-0-4",
-    "toNode": "n-1-4",
+    "id": "seg-unknown-1",
+    "fromNode": "ub-0",
+    "toNode": "ub-1",
     "coordinates": [
       [
-        112.614832,
-        -7.953965
+        112.613396,
+        -7.955655
       ],
       [
-        112.614948,
-        -7.953738
+        112.613384,
+        -7.955837
       ],
       [
-        112.615043,
-        -7.953495
-      ],
-      [
-        112.615109,
-        -7.953249
+        112.613373,
+        -7.955986
       ]
     ],
-    "lengthM": 85.6,
-    "slopePct": -2,
-    "widthCm": 100,
+    "lengthM": 36.9,
+    "slopePct": null,
+    "widthCm": null,
+    "surface": "unknown",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-3",
+    "fromNode": "ub-2",
+    "toNode": "ub-57",
+    "coordinates": [
+      [
+        112.613759,
+        -7.954454
+      ],
+      [
+        112.613975,
+        -7.954116
+      ]
+    ],
+    "lengthM": 44.5,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-4",
+    "fromNode": "ub-2",
+    "toNode": "ub-3",
+    "coordinates": [
+      [
+        112.613759,
+        -7.954454
+      ],
+      [
+        112.613704,
+        -7.954439
+      ]
+    ],
+    "lengthM": 6.3,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-5",
+    "fromNode": "ub-3",
+    "toNode": "ub-58",
+    "coordinates": [
+      [
+        112.613704,
+        -7.954439
+      ],
+      [
+        112.613617,
+        -7.954589
+      ],
+      [
+        112.613511,
+        -7.954794
+      ],
+      [
+        112.613435,
+        -7.955
+      ],
+      [
+        112.613393,
+        -7.955167
+      ],
+      [
+        112.613365,
+        -7.955323
+      ],
+      [
+        112.613324,
+        -7.955644
+      ]
+    ],
+    "lengthM": 142,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-6",
+    "fromNode": "ub-3",
+    "toNode": "ub-4",
+    "coordinates": [
+      [
+        112.613704,
+        -7.954439
+      ],
+      [
+        112.613918,
+        -7.95408
+      ],
+      [
+        112.614065,
+        -7.953787
+      ],
+      [
+        112.614126,
+        -7.953654
+      ],
+      [
+        112.614142,
+        -7.953597
+      ],
+      [
+        112.614146,
+        -7.953585
+      ],
+      [
+        112.614333,
+        -7.95298
+      ],
+      [
+        112.614347,
+        -7.952904
+      ],
+      [
+        112.614346,
+        -7.952847
+      ]
+    ],
+    "lengthM": 192.2,
+    "slopePct": -5,
+    "widthCm": 110,
+    "surface": "smooth",
+    "obstacle": "partial_permanent",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-7",
+    "fromNode": "ub-4",
+    "toNode": "ub-47",
+    "coordinates": [
+      [
+        112.614346,
+        -7.952847
+      ],
+      [
+        112.614296,
+        -7.952868
+      ],
+      [
+        112.614252,
+        -7.952887
+      ],
+      [
+        112.614217,
+        -7.952881
+      ],
+      [
+        112.613659,
+        -7.952776
+      ],
+      [
+        112.613573,
+        -7.95276
+      ],
+      [
+        112.613453,
+        -7.952737
+      ],
+      [
+        112.613049,
+        -7.952667
+      ]
+    ],
+    "lengthM": 146,
+    "slopePct": 2,
+    "widthCm": 110,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-21T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-8",
+    "fromNode": "ub-4",
+    "toNode": "ub-5",
+    "coordinates": [
+      [
+        112.614346,
+        -7.952847
+      ],
+      [
+        112.614321,
+        -7.95276
+      ]
+    ],
+    "lengthM": 10.1,
+    "slopePct": -5,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-08-11T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-9",
+    "fromNode": "ub-5",
+    "toNode": "ub-24",
+    "coordinates": [
+      [
+        112.614321,
+        -7.95276
+      ],
+      [
+        112.614371,
+        -7.952789
+      ],
+      [
+        112.614426,
+        -7.952803
+      ],
+      [
+        112.614483,
+        -7.952801
+      ],
+      [
+        112.614538,
+        -7.952783
+      ]
+    ],
+    "lengthM": 25.3,
+    "slopePct": 7,
+    "widthCm": 180,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-03T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-10",
+    "fromNode": "ub-5",
+    "toNode": "ub-6",
+    "coordinates": [
+      [
+        112.614321,
+        -7.95276
+      ],
+      [
+        112.614283,
+        -7.952719
+      ],
+      [
+        112.614256,
+        -7.952669
+      ],
+      [
+        112.614246,
+        -7.952613
+      ],
+      [
+        112.614252,
+        -7.952557
+      ],
+      [
+        112.614273,
+        -7.952505
+      ],
+      [
+        112.614308,
+        -7.95246
+      ],
+      [
+        112.614355,
+        -7.952427
+      ]
+    ],
+    "lengthM": 44,
+    "slopePct": 0,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-23T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-11",
+    "fromNode": "ub-6",
+    "toNode": "ub-23",
+    "coordinates": [
+      [
+        112.614355,
+        -7.952427
+      ],
+      [
+        112.614411,
+        -7.952409
+      ],
+      [
+        112.614469,
+        -7.952407
+      ],
+      [
+        112.614525,
+        -7.952421
+      ],
+      [
+        112.614575,
+        -7.952451
+      ]
+    ],
+    "lengthM": 25.7,
+    "slopePct": -5,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-20T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-12",
+    "fromNode": "ub-6",
+    "toNode": "ub-7",
+    "coordinates": [
+      [
+        112.614355,
+        -7.952427
+      ],
+      [
+        112.614417,
+        -7.95236
+      ],
+      [
+        112.614455,
+        -7.952314
+      ]
+    ],
+    "lengthM": 16.7,
+    "slopePct": 6,
+    "widthCm": 120,
     "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-26T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-13",
+    "fromNode": "ub-7",
+    "toNode": "ub-42",
+    "coordinates": [
+      [
+        112.614455,
+        -7.952314
+      ],
+      [
+        112.614381,
+        -7.952288
+      ],
+      [
+        112.6143,
+        -7.95226
+      ],
+      [
+        112.613725,
+        -7.952155
+      ],
+      [
+        112.613687,
+        -7.952152
+      ],
+      [
+        112.613599,
+        -7.952133
+      ],
+      [
+        112.613543,
+        -7.952124
+      ],
+      [
+        112.613481,
+        -7.952117
+      ],
+      [
+        112.613156,
+        -7.952055
+      ],
+      [
+        112.613159,
+        -7.952025
+      ],
+      [
+        112.613197,
+        -7.95181
+      ],
+      [
+        112.613204,
+        -7.951771
+      ],
+      [
+        112.613207,
+        -7.95174
+      ],
+      [
+        112.613209,
+        -7.951728
+      ],
+      [
+        112.613241,
+        -7.951553
+      ],
+      [
+        112.613238,
+        -7.951519
+      ],
+      [
+        112.613222,
+        -7.951488
+      ],
+      [
+        112.613132,
+        -7.951443
+      ]
+    ],
+    "lengthM": 221.6,
+    "slopePct": 2,
+    "widthCm": 110,
+    "surface": "cracked",
     "obstacle": "none",
     "hasStairs": false,
     "lastVerifiedAt": "2026-11-26T00:00:00.000Z",
@@ -960,446 +552,426 @@
     "source": "synthetic"
   },
   {
-    "id": "seg-v-0-5",
-    "fromNode": "n-0-5",
-    "toNode": "n-1-5",
+    "id": "seg-ub-14",
+    "fromNode": "ub-7",
+    "toNode": "ub-8",
     "coordinates": [
       [
-        112.615731,
-        -7.954186
+        112.614455,
+        -7.952314
       ],
       [
-        112.615754,
-        -7.953928
+        112.614669,
+        -7.951478
       ],
       [
-        112.615805,
-        -7.953668
+        112.614728,
+        -7.951073
       ],
       [
-        112.615881,
-        -7.95342
+        112.614791,
+        -7.950717
       ]
     ],
-    "lengthM": 87.1,
+    "lengthM": 181.6,
+    "slopePct": 4,
+    "widthCm": 150,
+    "surface": "uneven",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-27T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-15",
+    "fromNode": "ub-8",
+    "toNode": "ub-21",
+    "coordinates": [
+      [
+        112.614791,
+        -7.950717
+      ],
+      [
+        112.61485,
+        -7.950762
+      ]
+    ],
+    "lengthM": 8.2,
+    "slopePct": 0,
+    "widthCm": 180,
+    "surface": "uneven",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-04-29T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-16",
+    "fromNode": "ub-8",
+    "toNode": "ub-9",
+    "coordinates": [
+      [
+        112.614791,
+        -7.950717
+      ],
+      [
+        112.615007,
+        -7.950457
+      ]
+    ],
+    "lengthM": 37.4,
+    "slopePct": -5,
+    "widthCm": 110,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-17",
+    "fromNode": "ub-9",
+    "toNode": "ub-20",
+    "coordinates": [
+      [
+        112.615007,
+        -7.950457
+      ],
+      [
+        112.615025,
+        -7.950435
+      ],
+      [
+        112.615046,
+        -7.950411
+      ],
+      [
+        112.615063,
+        -7.950391
+      ]
+    ],
+    "lengthM": 9.6,
+    "slopePct": -1,
+    "widthCm": 150,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-06-12T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-18",
+    "fromNode": "ub-9",
+    "toNode": "ub-17",
+    "coordinates": [
+      [
+        112.615007,
+        -7.950457
+      ],
+      [
+        112.614967,
+        -7.950419
+      ],
+      [
+        112.614911,
+        -7.950362
+      ]
+    ],
+    "lengthM": 14.9,
+    "slopePct": 0,
+    "widthCm": 120,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-06-06T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-19",
+    "fromNode": "ub-9",
+    "toNode": "ub-10",
+    "coordinates": [
+      [
+        112.615007,
+        -7.950457
+      ],
+      [
+        112.615055,
+        -7.950504
+      ]
+    ],
+    "lengthM": 7.4,
     "slopePct": -2,
+    "widthCm": 120,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-08-13T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-20",
+    "fromNode": "ub-10",
+    "toNode": "ub-21",
+    "coordinates": [
+      [
+        112.615055,
+        -7.950504
+      ],
+      [
+        112.61485,
+        -7.950762
+      ]
+    ],
+    "lengthM": 36.5,
+    "slopePct": 0,
+    "widthCm": 120,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-09T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-21",
+    "fromNode": "ub-10",
+    "toNode": "ub-12",
+    "coordinates": [
+      [
+        112.615055,
+        -7.950504
+      ],
+      [
+        112.615415,
+        -7.950816
+      ]
+    ],
+    "lengthM": 52.7,
+    "slopePct": 6,
+    "widthCm": 150,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-22T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-22",
+    "fromNode": "ub-10",
+    "toNode": "ub-11",
+    "coordinates": [
+      [
+        112.615055,
+        -7.950504
+      ],
+      [
+        112.615075,
+        -7.950479
+      ],
+      [
+        112.615114,
+        -7.950434
+      ],
+      [
+        112.615136,
+        -7.950408
+      ]
+    ],
+    "lengthM": 13.9,
+    "slopePct": 6,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-23",
+    "fromNode": "ub-12",
+    "toNode": "ub-14",
+    "coordinates": [
+      [
+        112.615415,
+        -7.950816
+      ],
+      [
+        112.615456,
+        -7.950848
+      ]
+    ],
+    "lengthM": 5.7,
+    "slopePct": -5,
     "widthCm": 140,
     "surface": "smooth",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+    "lastVerifiedAt": "2026-11-19T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
-    "id": "seg-v-1-0",
-    "fromNode": "n-1-0",
-    "toNode": "n-2-0",
+    "id": "seg-ub-24",
+    "fromNode": "ub-12",
+    "toNode": "ub-13",
     "coordinates": [
       [
-        112.611926,
-        -7.952964
+        112.615415,
+        -7.950816
       ],
       [
-        112.611867,
-        -7.952762
+        112.615487,
+        -7.950741
       ],
       [
-        112.611828,
-        -7.952549
+        112.615599,
+        -7.95061
       ],
       [
-        112.611812,
-        -7.952338
+        112.615637,
+        -7.950565
+      ],
+      [
+        112.615775,
+        -7.950405
       ]
     ],
-    "lengthM": 71,
-    "slopePct": 5,
-    "widthCm": 150,
-    "surface": "gravel",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": null,
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-1-1",
-    "fromNode": "n-1-1",
-    "toNode": "n-2-1",
-    "coordinates": [
-      [
-        112.61261,
-        -7.952946
-      ],
-      [
-        112.612639,
-        -7.952747
-      ],
-      [
-        112.612647,
-        -7.952542
-      ],
-      [
-        112.612634,
-        -7.952342
-      ]
-    ],
-    "lengthM": 67.5,
-    "slopePct": -5,
-    "widthCm": 120,
-    "surface": "uneven",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-03-18T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-1-2",
-    "fromNode": "n-1-2",
-    "toNode": "n-2-2",
-    "coordinates": [
-      [
-        112.613307,
-        -7.953163
-      ],
-      [
-        112.613365,
-        -7.952895
-      ],
-      [
-        112.613454,
-        -7.952627
-      ],
-      [
-        112.613567,
-        -7.952377
-      ]
-    ],
-    "lengthM": 92.3,
-    "slopePct": -7,
-    "widthCm": 100,
+    "lengthM": 60.5,
+    "slopePct": 4,
+    "widthCm": 160,
     "surface": "paved",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": "2026-07-19T00:00:00.000Z",
+    "lastVerifiedAt": "2026-10-30T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
-    "id": "seg-v-1-3",
-    "fromNode": "n-1-3",
-    "toNode": "n-2-3",
+    "id": "seg-ub-25",
+    "fromNode": "ub-14",
+    "toNode": "ub-16",
     "coordinates": [
       [
-        112.614177,
-        -7.953281
+        112.615456,
+        -7.950848
       ],
       [
-        112.614272,
-        -7.95307
-      ],
-      [
-        112.614346,
-        -7.952845
-      ],
-      [
-        112.614394,
-        -7.952619
+        112.615824,
+        -7.951168
       ]
     ],
-    "lengthM": 77.7,
-    "slopePct": -2,
-    "widthCm": 120,
-    "surface": "gravel",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-07-01T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-1-4",
-    "fromNode": "n-1-4",
-    "toNode": "n-2-4",
-    "coordinates": [
-      [
-        112.615109,
-        -7.953249
-      ],
-      [
-        112.615083,
-        -7.953064
-      ],
-      [
-        112.615075,
-        -7.952873
-      ],
-      [
-        112.615087,
-        -7.952686
-      ]
-    ],
-    "lengthM": 62.9,
+    "lengthM": 53.9,
     "slopePct": 3,
-    "widthCm": 90,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": null,
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-1-5",
-    "fromNode": "n-1-5",
-    "toNode": "n-2-5",
-    "coordinates": [
-      [
-        112.615881,
-        -7.95342
-      ],
-      [
-        112.615878,
-        -7.953158
-      ],
-      [
-        112.615848,
-        -7.952892
-      ],
-      [
-        112.615791,
-        -7.952637
-      ]
-    ],
-    "lengthM": 87.9,
-    "slopePct": 3,
-    "widthCm": 110,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": null,
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-2-0",
-    "fromNode": "n-2-0",
-    "toNode": "n-3-0",
-    "coordinates": [
-      [
-        112.611812,
-        -7.952338
-      ],
-      [
-        112.611903,
-        -7.952085
-      ],
-      [
-        112.611969,
-        -7.951817
-      ],
-      [
-        112.612005,
-        -7.951551
-      ]
-    ],
-    "lengthM": 90.4,
-    "slopePct": -7,
-    "widthCm": 100,
-    "surface": "gravel",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-11-12T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-2-1",
-    "fromNode": "n-2-1",
-    "toNode": "n-3-1",
-    "coordinates": [
-      [
-        112.612634,
-        -7.952342
-      ],
-      [
-        112.612698,
-        -7.952149
-      ],
-      [
-        112.612784,
-        -7.951958
-      ],
-      [
-        112.612886,
-        -7.951781
-      ]
-    ],
-    "lengthM": 68.5,
-    "slopePct": -2,
-    "widthCm": 90,
-    "surface": "broken",
-    "obstacle": "partial_permanent",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-10-09T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-2-2",
-    "fromNode": "n-2-2",
-    "toNode": "n-3-2",
-    "coordinates": [
-      [
-        112.613567,
-        -7.952377
-      ],
-      [
-        112.613614,
-        -7.952175
-      ],
-      [
-        112.613639,
-        -7.951964
-      ],
-      [
-        112.613643,
-        -7.951757
-      ]
-    ],
-    "lengthM": 69.7,
-    "slopePct": -7,
     "widthCm": 180,
-    "surface": "paved",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": null,
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-2-3",
-    "fromNode": "n-2-3",
-    "toNode": "n-3-3",
-    "coordinates": [
-      [
-        112.614394,
-        -7.952619
-      ],
-      [
-        112.614338,
-        -7.952347
-      ],
-      [
-        112.614311,
-        -7.952064
-      ],
-      [
-        112.614313,
-        -7.951786
-      ]
-    ],
-    "lengthM": 93.4,
-    "slopePct": 1,
-    "widthCm": 110,
     "surface": "cracked",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": "2026-08-17T00:00:00.000Z",
+    "lastVerifiedAt": "2026-11-22T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
-    "id": "seg-v-2-4",
-    "fromNode": "n-2-4",
-    "toNode": "n-3-4",
+    "id": "seg-ub-26",
+    "fromNode": "ub-14",
+    "toNode": "ub-15",
     "coordinates": [
       [
-        112.615087,
-        -7.952686
+        112.615456,
+        -7.950848
       ],
       [
-        112.615104,
-        -7.952467
-      ],
-      [
-        112.615098,
-        -7.952242
-      ],
-      [
-        112.615069,
-        -7.952024
+        112.615282,
+        -7.951072
       ]
     ],
-    "lengthM": 73.9,
-    "slopePct": -1,
-    "widthCm": 180,
-    "surface": "smooth",
-    "obstacle": "none",
-    "hasStairs": false,
-    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
-  },
-  {
-    "id": "seg-v-2-5",
-    "fromNode": "n-2-5",
-    "toNode": "n-3-5",
-    "coordinates": [
-      [
-        112.615791,
-        -7.952637
-      ],
-      [
-        112.615837,
-        -7.952449
-      ],
-      [
-        112.615904,
-        -7.952263
-      ],
-      [
-        112.615988,
-        -7.952089
-      ]
-    ],
-    "lengthM": 64.9,
-    "slopePct": -1,
+    "lengthM": 31.4,
+    "slopePct": 2,
     "widthCm": 120,
-    "surface": "smooth",
+    "surface": "paved",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": null,
+    "lastVerifiedAt": "2026-10-08T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
-    "id": "seg-v-3-0",
-    "fromNode": "n-3-0",
-    "toNode": "n-4-0",
+    "id": "seg-ub-27",
+    "fromNode": "ub-17",
+    "toNode": "ub-19",
     "coordinates": [
       [
-        112.612005,
-        -7.951551
+        112.614911,
+        -7.950362
       ],
       [
-        112.612039,
-        -7.95131
-      ],
-      [
-        112.6121,
-        -7.951068
-      ],
-      [
-        112.612184,
-        -7.950839
+        112.614785,
+        -7.950516
       ]
     ],
-    "lengthM": 81.9,
+    "lengthM": 22,
     "slopePct": 0,
-    "widthCm": 120,
+    "widthCm": 110,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-08-27T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-28",
+    "fromNode": "ub-17",
+    "toNode": "ub-18",
+    "coordinates": [
+      [
+        112.614911,
+        -7.950362
+      ],
+      [
+        112.615028,
+        -7.950234
+      ]
+    ],
+    "lengthM": 19.2,
+    "slopePct": 4,
+    "widthCm": 160,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-18T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-29",
+    "fromNode": "ub-21",
+    "toNode": "ub-22",
+    "coordinates": [
+      [
+        112.61485,
+        -7.950762
+      ],
+      [
+        112.614817,
+        -7.950992
+      ],
+      [
+        112.61466,
+        -7.951968
+      ]
+    ],
+    "lengthM": 135.7,
+    "slopePct": -3,
+    "widthCm": 180,
     "surface": "smooth",
     "obstacle": "none",
     "hasStairs": false,
@@ -1408,94 +980,1046 @@
     "source": "synthetic"
   },
   {
-    "id": "seg-v-3-1",
-    "fromNode": "n-3-1",
-    "toNode": "n-4-1",
+    "id": "seg-ub-30",
+    "fromNode": "ub-22",
+    "toNode": "ub-40",
     "coordinates": [
       [
-        112.612886,
-        -7.951781
+        112.61466,
+        -7.951968
       ],
       [
-        112.612902,
-        -7.951516
-      ],
-      [
-        112.612888,
-        -7.951243
-      ],
-      [
-        112.612848,
-        -7.950981
+        112.614793,
+        -7.951983
       ]
     ],
-    "lengthM": 89.4,
-    "slopePct": 4,
-    "widthCm": 90,
-    "surface": "cracked",
+    "lengthM": 14.7,
+    "slopePct": 7,
+    "widthCm": 140,
+    "surface": "paved",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": "2026-04-16T00:00:00.000Z",
+    "lastVerifiedAt": "2026-08-21T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
-    "id": "seg-v-3-2",
-    "fromNode": "n-3-2",
-    "toNode": "n-4-2",
+    "id": "seg-ub-31",
+    "fromNode": "ub-22",
+    "toNode": "ub-23",
     "coordinates": [
       [
-        112.613643,
-        -7.951757
+        112.61466,
+        -7.951968
       ],
       [
-        112.613592,
-        -7.951567
+        112.614581,
+        -7.952348
       ],
       [
-        112.61356,
-        -7.951367
+        112.614583,
+        -7.952389
       ],
       [
-        112.61355,
-        -7.951171
+        112.614575,
+        -7.952451
       ]
     ],
-    "lengthM": 66.2,
-    "slopePct": -7,
+    "lengthM": 54.7,
+    "slopePct": -1,
+    "widthCm": 120,
+    "surface": "smooth",
+    "obstacle": "partial_permanent",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-09T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-32",
+    "fromNode": "ub-23",
+    "toNode": "ub-24",
+    "coordinates": [
+      [
+        112.614575,
+        -7.952451
+      ],
+      [
+        112.614613,
+        -7.952493
+      ],
+      [
+        112.614639,
+        -7.952543
+      ],
+      [
+        112.614648,
+        -7.952599
+      ],
+      [
+        112.614641,
+        -7.952655
+      ],
+      [
+        112.61462,
+        -7.952707
+      ],
+      [
+        112.614584,
+        -7.95275
+      ],
+      [
+        112.614538,
+        -7.952783
+      ]
+    ],
+    "lengthM": 43.8,
+    "slopePct": -3,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-33",
+    "fromNode": "ub-24",
+    "toNode": "ub-25",
+    "coordinates": [
+      [
+        112.614538,
+        -7.952783
+      ],
+      [
+        112.614461,
+        -7.952899
+      ]
+    ],
+    "lengthM": 15.4,
+    "slopePct": 6,
+    "widthCm": 120,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-34",
+    "fromNode": "ub-25",
+    "toNode": "ub-27",
+    "coordinates": [
+      [
+        112.614461,
+        -7.952899
+      ],
+      [
+        112.614498,
+        -7.952902
+      ],
+      [
+        112.614649,
+        -7.952912
+      ],
+      [
+        112.614789,
+        -7.952927
+      ]
+    ],
+    "lengthM": 36.3,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-35",
+    "fromNode": "ub-25",
+    "toNode": "ub-26",
+    "coordinates": [
+      [
+        112.614461,
+        -7.952899
+      ],
+      [
+        112.614276,
+        -7.953435
+      ],
+      [
+        112.614172,
+        -7.953731
+      ],
+      [
+        112.61415,
+        -7.953783
+      ]
+    ],
+    "lengthM": 104.1,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-36",
+    "fromNode": "ub-26",
+    "toNode": "ub-57",
+    "coordinates": [
+      [
+        112.61415,
+        -7.953783
+      ],
+      [
+        112.613975,
+        -7.954116
+      ]
+    ],
+    "lengthM": 41.7,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-37",
+    "fromNode": "ub-26",
+    "toNode": "ub-57",
+    "coordinates": [
+      [
+        112.61415,
+        -7.953783
+      ],
+      [
+        112.614174,
+        -7.953803
+      ],
+      [
+        112.614207,
+        -7.953832
+      ],
+      [
+        112.614218,
+        -7.953882
+      ],
+      [
+        112.614195,
+        -7.953951
+      ],
+      [
+        112.61413,
+        -7.954089
+      ],
+      [
+        112.614059,
+        -7.954121
+      ],
+      [
+        112.614007,
+        -7.954118
+      ],
+      [
+        112.613975,
+        -7.954116
+      ]
+    ],
+    "lengthM": 56.9,
+    "slopePct": 2,
+    "widthCm": 140,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-04-17T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-38",
+    "fromNode": "ub-27",
+    "toNode": "ub-36",
+    "coordinates": [
+      [
+        112.614789,
+        -7.952927
+      ],
+      [
+        112.615356,
+        -7.952985
+      ],
+      [
+        112.615412,
+        -7.952993
+      ],
+      [
+        112.615446,
+        -7.953
+      ],
+      [
+        112.615466,
+        -7.953007
+      ],
+      [
+        112.615494,
+        -7.953017
+      ],
+      [
+        112.61552,
+        -7.953036
+      ],
+      [
+        112.615553,
+        -7.953062
+      ]
+    ],
+    "lengthM": 86.6,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-39",
+    "fromNode": "ub-27",
+    "toNode": "ub-28",
+    "coordinates": [
+      [
+        112.614789,
+        -7.952927
+      ],
+      [
+        112.614834,
+        -7.952753
+      ],
+      [
+        112.614954,
+        -7.952005
+      ]
+    ],
+    "lengthM": 104.2,
+    "slopePct": 3,
+    "widthCm": 150,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-15T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-40",
+    "fromNode": "ub-28",
+    "toNode": "ub-40",
+    "coordinates": [
+      [
+        112.614954,
+        -7.952005
+      ],
+      [
+        112.614793,
+        -7.951983
+      ]
+    ],
+    "lengthM": 17.9,
+    "slopePct": 0,
+    "widthCm": 180,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-04-22T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-41",
+    "fromNode": "ub-28",
+    "toNode": "ub-29",
+    "coordinates": [
+      [
+        112.614954,
+        -7.952005
+      ],
+      [
+        112.615107,
+        -7.952025
+      ],
+      [
+        112.615541,
+        -7.952054
+      ],
+      [
+        112.615585,
+        -7.952068
+      ],
+      [
+        112.61562,
+        -7.952084
+      ],
+      [
+        112.615647,
+        -7.952096
+      ]
+    ],
+    "lengthM": 77.5,
+    "slopePct": 5,
+    "widthCm": 160,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-42",
+    "fromNode": "ub-29",
+    "toNode": "ub-36",
+    "coordinates": [
+      [
+        112.615647,
+        -7.952096
+      ],
+      [
+        112.615618,
+        -7.952128
+      ],
+      [
+        112.61559,
+        -7.952197
+      ],
+      [
+        112.615581,
+        -7.952262
+      ],
+      [
+        112.615553,
+        -7.953062
+      ]
+    ],
+    "lengthM": 109.4,
+    "slopePct": -3,
+    "widthCm": 150,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-04-04T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-43",
+    "fromNode": "ub-29",
+    "toNode": "ub-37",
+    "coordinates": [
+      [
+        112.615647,
+        -7.952096
+      ],
+      [
+        112.616042,
+        -7.951754
+      ],
+      [
+        112.616071,
+        -7.951716
+      ]
+    ],
+    "lengthM": 63.1,
+    "slopePct": -5,
+    "widthCm": 120,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-07-24T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-44",
+    "fromNode": "ub-29",
+    "toNode": "ub-30",
+    "coordinates": [
+      [
+        112.615647,
+        -7.952096
+      ],
+      [
+        112.615736,
+        -7.952142
+      ],
+      [
+        112.615702,
+        -7.952172
+      ],
+      [
+        112.615667,
+        -7.952209
+      ],
+      [
+        112.615653,
+        -7.952266
+      ],
+      [
+        112.615637,
+        -7.95264
+      ],
+      [
+        112.615623,
+        -7.953132
+      ]
+    ],
+    "lengthM": 124.6,
+    "slopePct": -1,
+    "widthCm": 140,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-07-07T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-45",
+    "fromNode": "ub-30",
+    "toNode": "ub-36",
+    "coordinates": [
+      [
+        112.615623,
+        -7.953132
+      ],
+      [
+        112.615553,
+        -7.953062
+      ]
+    ],
+    "lengthM": 11,
+    "slopePct": 2,
+    "widthCm": 150,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-46",
+    "fromNode": "ub-30",
+    "toNode": "ub-32",
+    "coordinates": [
+      [
+        112.615623,
+        -7.953132
+      ],
+      [
+        112.615589,
+        -7.953947
+      ],
+      [
+        112.615568,
+        -7.954284
+      ]
+    ],
+    "lengthM": 128.2,
+    "slopePct": 2,
+    "widthCm": 150,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-47",
+    "fromNode": "ub-30",
+    "toNode": "ub-31",
+    "coordinates": [
+      [
+        112.615623,
+        -7.953132
+      ],
+      [
+        112.615667,
+        -7.953165
+      ],
+      [
+        112.615716,
+        -7.953204
+      ],
+      [
+        112.615739,
+        -7.953214
+      ]
+    ],
+    "lengthM": 15.8,
+    "slopePct": 3,
+    "widthCm": 110,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-48",
+    "fromNode": "ub-32",
+    "toNode": "ub-34",
+    "coordinates": [
+      [
+        112.615568,
+        -7.954284
+      ],
+      [
+        112.615497,
+        -7.954278
+      ]
+    ],
+    "lengthM": 7.8,
+    "slopePct": 2,
+    "widthCm": 150,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-49",
+    "fromNode": "ub-32",
+    "toNode": "ub-33",
+    "coordinates": [
+      [
+        112.615568,
+        -7.954284
+      ],
+      [
+        112.615518,
+        -7.955029
+      ],
+      [
+        112.615511,
+        -7.955196
+      ],
+      [
+        112.615489,
+        -7.955618
+      ],
+      [
+        112.615482,
+        -7.955786
+      ],
+      [
+        112.615479,
+        -7.955887
+      ]
+    ],
+    "lengthM": 178.5,
+    "slopePct": 4,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-demo-1",
+    "fromNode": "ub-34",
+    "toNode": "ub-36",
+    "coordinates": [
+      [
+        112.615497,
+        -7.954278
+      ],
+      [
+        112.615509,
+        -7.954017
+      ],
+      [
+        112.615553,
+        -7.953062
+      ]
+    ],
+    "lengthM": 135.4,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-07T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-51",
+    "fromNode": "ub-34",
+    "toNode": "ub-35",
+    "coordinates": [
+      [
+        112.615497,
+        -7.954278
+      ],
+      [
+        112.615437,
+        -7.955195
+      ],
+      [
+        112.615419,
+        -7.955474
+      ],
+      [
+        112.61541,
+        -7.955613
+      ],
+      [
+        112.6154,
+        -7.955753
+      ],
+      [
+        112.615395,
+        -7.955779
+      ],
+      [
+        112.615372,
+        -7.95589
+      ]
+    ],
+    "lengthM": 179.9,
+    "slopePct": -5,
+    "widthCm": 110,
+    "surface": "cracked",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-12T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-52",
+    "fromNode": "ub-37",
+    "toNode": "ub-39",
+    "coordinates": [
+      [
+        112.616071,
+        -7.951716
+      ],
+      [
+        112.616091,
+        -7.951738
+      ]
+    ],
+    "lengthM": 3.3,
+    "slopePct": -2,
+    "widthCm": 110,
+    "surface": "uneven",
+    "obstacle": "partial_permanent",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-09T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-53",
+    "fromNode": "ub-37",
+    "toNode": "ub-38",
+    "coordinates": [
+      [
+        112.616071,
+        -7.951716
+      ],
+      [
+        112.616055,
+        -7.951686
+      ],
+      [
+        112.616051,
+        -7.951654
+      ],
+      [
+        112.616055,
+        -7.951621
+      ],
+      [
+        112.616071,
+        -7.951591
+      ],
+      [
+        112.616094,
+        -7.951568
+      ]
+    ],
+    "lengthM": 18.4,
+    "slopePct": -5,
+    "widthCm": 180,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-54",
+    "fromNode": "ub-40",
+    "toNode": "ub-41",
+    "coordinates": [
+      [
+        112.614793,
+        -7.951983
+      ],
+      [
+        112.614756,
+        -7.952159
+      ]
+    ],
+    "lengthM": 20,
+    "slopePct": 1,
+    "widthCm": 140,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-08-19T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-55",
+    "fromNode": "ub-42",
+    "toNode": "ub-44",
+    "coordinates": [
+      [
+        112.613132,
+        -7.951443
+      ],
+      [
+        112.61326,
+        -7.950773
+      ],
+      [
+        112.613268,
+        -7.950739
+      ]
+    ],
+    "lengthM": 79.7,
+    "slopePct": -1,
+    "widthCm": 180,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-01T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-56",
+    "fromNode": "ub-42",
+    "toNode": "ub-43",
+    "coordinates": [
+      [
+        112.613132,
+        -7.951443
+      ],
+      [
+        112.612765,
+        -7.951372
+      ],
+      [
+        112.612494,
+        -7.951325
+      ],
+      [
+        112.612241,
+        -7.951416
+      ]
+    ],
+    "lengthM": 101.1,
+    "slopePct": 0,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": null,
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-57",
+    "fromNode": "ub-44",
+    "toNode": "ub-46",
+    "coordinates": [
+      [
+        112.613268,
+        -7.950739
+      ],
+      [
+        112.612884,
+        -7.950675
+      ],
+      [
+        112.61278,
+        -7.950656
+      ],
+      [
+        112.612255,
+        -7.950568
+      ]
+    ],
+    "lengthM": 113.2,
+    "slopePct": 0,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-17T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-58",
+    "fromNode": "ub-44",
+    "toNode": "ub-45",
+    "coordinates": [
+      [
+        112.613268,
+        -7.950739
+      ],
+      [
+        112.613329,
+        -7.950422
+      ]
+    ],
+    "lengthM": 35.9,
+    "slopePct": 4,
     "widthCm": 110,
     "surface": "paved",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": "2026-04-01T00:00:00.000Z",
+    "lastVerifiedAt": "2026-04-30T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
-    "id": "seg-v-3-3",
-    "fromNode": "n-3-3",
-    "toNode": "n-4-3",
+    "id": "seg-temp-1",
+    "fromNode": "ub-47",
+    "toNode": "ub-49",
     "coordinates": [
       [
-        112.614313,
-        -7.951786
+        112.613049,
+        -7.952667
       ],
       [
-        112.614376,
-        -7.951579
+        112.613042,
+        -7.952704
       ],
       [
-        112.614419,
-        -7.951362
+        112.613011,
+        -7.952869
       ],
       [
-        112.614438,
-        -7.951146
+        112.613005,
+        -7.952905
+      ],
+      [
+        112.612994,
+        -7.952967
+      ],
+      [
+        112.612954,
+        -7.953189
+      ],
+      [
+        112.612946,
+        -7.953231
       ]
     ],
-    "lengthM": 72.7,
-    "slopePct": -4,
+    "lengthM": 63.7,
+    "slopePct": 2,
+    "widthCm": 140,
+    "surface": "paved",
+    "obstacle": "partial_temporary",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-08T00:00:00.000Z",
+    "obstacleExpiresAt": "2026-12-18T00:00:00.000Z",
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-60",
+    "fromNode": "ub-47",
+    "toNode": "ub-48",
+    "coordinates": [
+      [
+        112.613049,
+        -7.952667
+      ],
+      [
+        112.612983,
+        -7.952651
+      ],
+      [
+        112.612951,
+        -7.952644
+      ],
+      [
+        112.612734,
+        -7.952603
+      ]
+    ],
+    "lengthM": 35.4,
+    "slopePct": -5,
     "widthCm": 120,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-21T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-61",
+    "fromNode": "ub-49",
+    "toNode": "ub-51",
+    "coordinates": [
+      [
+        112.612946,
+        -7.953231
+      ],
+      [
+        112.61294,
+        -7.953265
+      ],
+      [
+        112.612776,
+        -7.954123
+      ],
+      [
+        112.612621,
+        -7.954935
+      ]
+    ],
+    "lengthM": 192.8,
+    "slopePct": -2,
+    "widthCm": 150,
     "surface": "smooth",
     "obstacle": "partial_permanent",
     "hasStairs": false,
@@ -1504,30 +2028,26 @@
     "source": "synthetic"
   },
   {
-    "id": "seg-v-3-4",
-    "fromNode": "n-3-4",
-    "toNode": "n-4-4",
+    "id": "seg-ub-62",
+    "fromNode": "ub-49",
+    "toNode": "ub-50",
     "coordinates": [
       [
-        112.615069,
-        -7.952024
+        112.612946,
+        -7.953231
       ],
       [
-        112.615136,
-        -7.951753
+        112.612852,
+        -7.953215
       ],
       [
-        112.615234,
-        -7.951485
-      ],
-      [
-        112.615356,
-        -7.951234
+        112.612579,
+        -7.953169
       ]
     ],
-    "lengthM": 93.7,
+    "lengthM": 41,
     "slopePct": 5,
-    "widthCm": 110,
+    "widthCm": 140,
     "surface": "paved",
     "obstacle": "none",
     "hasStairs": false,
@@ -1536,67 +2056,243 @@
     "source": "synthetic"
   },
   {
-    "id": "seg-v-3-5",
-    "fromNode": "n-3-5",
-    "toNode": "n-4-5",
+    "id": "seg-ub-63",
+    "fromNode": "ub-51",
+    "toNode": "ub-53",
     "coordinates": [
       [
-        112.615988,
-        -7.952089
+        112.612621,
+        -7.954935
       ],
       [
-        112.616052,
-        -7.951889
+        112.612591,
+        -7.955102
       ],
       [
-        112.616096,
-        -7.951678
-      ],
-      [
-        112.616117,
-        -7.95147
+        112.612536,
+        -7.955396
       ]
     ],
-    "lengthM": 70.5,
-    "slopePct": -7,
-    "widthCm": 130,
-    "surface": "uneven",
+    "lengthM": 52.1,
+    "slopePct": -5,
+    "widthCm": 150,
+    "surface": "cracked",
     "obstacle": "none",
     "hasStairs": false,
-    "lastVerifiedAt": "2026-06-10T00:00:00.000Z",
+    "lastVerifiedAt": "2026-06-19T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-64",
+    "fromNode": "ub-51",
+    "toNode": "ub-52",
+    "coordinates": [
+      [
+        112.612621,
+        -7.954935
+      ],
+      [
+        112.612447,
+        -7.954932
+      ],
+      [
+        112.612411,
+        -7.954943
+      ]
+    ],
+    "lengthM": 23.3,
+    "slopePct": 4,
+    "widthCm": 140,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-10-22T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-65",
+    "fromNode": "ub-53",
+    "toNode": "ub-56",
+    "coordinates": [
+      [
+        112.612536,
+        -7.955396
+      ],
+      [
+        112.612551,
+        -7.955487
+      ]
+    ],
+    "lengthM": 10.3,
+    "slopePct": 2,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-16T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-66",
+    "fromNode": "ub-53",
+    "toNode": "ub-54",
+    "coordinates": [
+      [
+        112.612536,
+        -7.955396
+      ],
+      [
+        112.612444,
+        -7.95546
+      ]
+    ],
+    "lengthM": 12.4,
+    "slopePct": 0,
+    "widthCm": 140,
+    "surface": "paved",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-17T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-67",
+    "fromNode": "ub-54",
+    "toNode": "ub-55",
+    "coordinates": [
+      [
+        112.612444,
+        -7.95546
+      ],
+      [
+        112.612272,
+        -7.955601
+      ]
+    ],
+    "lengthM": 24.6,
+    "slopePct": 7,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-04-14T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-68",
+    "fromNode": "ub-54",
+    "toNode": "ub-56",
+    "coordinates": [
+      [
+        112.612444,
+        -7.95546
+      ],
+      [
+        112.612551,
+        -7.955487
+      ]
+    ],
+    "lengthM": 12.2,
+    "slopePct": 2,
+    "widthCm": 160,
+    "surface": "uneven",
+    "obstacle": "partial_permanent",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-26T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-69",
+    "fromNode": "ub-56",
+    "toNode": "ub-58",
+    "coordinates": [
+      [
+        112.612551,
+        -7.955487
+      ],
+      [
+        112.612869,
+        -7.955548
+      ],
+      [
+        112.613115,
+        -7.9556
+      ],
+      [
+        112.613262,
+        -7.955631
+      ],
+      [
+        112.613324,
+        -7.955644
+      ]
+    ],
+    "lengthM": 86.9,
+    "slopePct": -3,
+    "widthCm": 140,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-11-05T00:00:00.000Z",
+    "obstacleExpiresAt": null,
+    "source": "synthetic"
+  },
+  {
+    "id": "seg-ub-70",
+    "fromNode": "ub-58",
+    "toNode": "ub-59",
+    "coordinates": [
+      [
+        112.613324,
+        -7.955644
+      ],
+      [
+        112.613304,
+        -7.955844
+      ],
+      [
+        112.613292,
+        -7.955986
+      ]
+    ],
+    "lengthM": 38.2,
+    "slopePct": 1,
+    "widthCm": 160,
+    "surface": "smooth",
+    "obstacle": "none",
+    "hasStairs": false,
+    "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
     "obstacleExpiresAt": null,
     "source": "synthetic"
   },
   {
     "id": "seg-stairs-1",
-    "fromNode": "n-0-1",
-    "toNode": "n-0-4",
+    "fromNode": "ub-5",
+    "toNode": "ub-34",
     "coordinates": [
       [
-        112.612645,
-        -7.953756
+        112.614321,
+        -7.95276
       ],
       [
-        112.613367,
-        -7.953825
-      ],
-      [
-        112.61411,
-        -7.953896
-      ],
-      [
-        112.614832,
-        -7.953965
+        112.615497,
+        -7.954278
       ]
     ],
-    "lengthM": 242,
+    "lengthM": 212.8,
     "slopePct": null,
     "widthCm": 200,
     "surface": "paved",
     "obstacle": "none",
     "hasStairs": true,
-    "lastVerifiedAt": "2026-11-11T00:00:00.000Z",
-    "obstacleExpiresAt": null,
-    "source": "synthetic"
+    "source": "synthetic",
+    "lastVerifiedAt": "2026-11-16T00:00:00.000Z",
+    "obstacleExpiresAt": null
   }
 ]

@@ -1,66 +1,82 @@
 [
   {
     "id": "poi-a",
-    "name": "Titik A (Demo)",
+    "name": "Gerbang Veteran (Titik A)",
     "category": "destination",
-    "lat": -7.953531,
-    "lng": 112.611762,
-    "nodeId": "n-0-0"
+    "lat": -7.955986,
+    "lng": 112.613292,
+    "nodeId": "ub-59"
   },
   {
     "id": "poi-b",
-    "name": "Titik B (Demo)",
+    "name": "FILKOM UB (Titik B)",
     "category": "destination",
-    "lat": -7.954186,
-    "lng": 112.615731,
-    "nodeId": "n-0-5"
+    "lat": -7.954278,
+    "lng": 112.615497,
+    "nodeId": "ub-34"
+  },
+  {
+    "id": "poi-perpus",
+    "name": "Perpus UB",
+    "category": "destination",
+    "lat": -7.953231,
+    "lng": 112.612946,
+    "nodeId": "ub-49"
+  },
+  {
+    "id": "poi-rektorat",
+    "name": "Rektorat UB",
+    "category": "destination",
+    "lat": -7.952667,
+    "lng": 112.613049,
+    "nodeId": "ub-47"
+  },
+  {
+    "id": "poi-feb",
+    "name": "FEB UB",
+    "category": "destination",
+    "lat": -7.950762,
+    "lng": 112.61485,
+    "nodeId": "ub-21"
+  },
+  {
+    "id": "poi-sakri",
+    "name": "Samantha Krida (Sakri)",
+    "category": "destination",
+    "lat": -7.953062,
+    "lng": 112.615553,
+    "nodeId": "ub-36"
   },
   {
     "id": "poi-ramp",
-    "name": "Ramp (simulasi)",
+    "name": "Ramp Bundaran UB (simulasi)",
     "category": "ramp",
-    "lat": -7.952342,
-    "lng": 112.612634,
-    "nodeId": "n-2-1"
+    "lat": -7.95276,
+    "lng": 112.614321,
+    "nodeId": "ub-5"
   },
   {
     "id": "poi-elevator",
-    "name": "Lift (simulasi)",
+    "name": "Lift Rektorat (simulasi)",
     "category": "elevator",
-    "lat": -7.952024,
-    "lng": 112.615069,
-    "nodeId": "n-3-4"
+    "lat": -7.952667,
+    "lng": 112.613049,
+    "nodeId": "ub-47"
   },
   {
     "id": "poi-toilet",
-    "name": "Toilet disabilitas (simulasi)",
+    "name": "Toilet Disabilitas Perpus (simulasi)",
     "category": "accessible_toilet",
-    "lat": -7.951171,
-    "lng": 112.61355,
-    "nodeId": "n-4-2"
+    "lat": -7.953231,
+    "lng": 112.612946,
+    "nodeId": "ub-49"
   },
   {
     "id": "poi-parking",
-    "name": "Parkir aksesibel (simulasi)",
+    "name": "Parkir Aksesibel FEB (simulasi)",
     "category": "accessible_parking",
-    "lat": -7.952338,
-    "lng": 112.611812,
-    "nodeId": "n-2-0"
-  },
-  {
-    "id": "poi-c",
-    "name": "Destinasi C (simulasi)",
-    "category": "destination",
-    "lat": -7.95147,
-    "lng": 112.616117,
-    "nodeId": "n-4-5"
-  },
-  {
-    "id": "poi-d",
-    "name": "Destinasi D (simulasi)",
-    "category": "destination",
-    "lat": -7.950839,
-    "lng": 112.612184,
-    "nodeId": "n-4-0"
+    "lat": -7.950762,
+    "lng": 112.61485,
+    "nodeId": "ub-21"
   }
 ]
